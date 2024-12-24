@@ -1,0 +1,67 @@
+## プロパティ
+
+**カスタムタスクID。nullに設定された場合、スレッドプールはGuidをタスクIDとして使用します。**
+
+```csharp
+string CustomWorkID;
+```
+
+**タスクのグループ名。**
+
+```csharp
+string Group;
+```
+
+**タスクが許可されている最大実行時間。この時間を超えるとタスクは終了されます。**
+
+```csharp
+TimeoutOption Timeout;
+```
+
+**タスクの実行完了時に呼び出されるコールバック関数。**
+
+```csharp
+Action<ExecuteResult<TResult>> Callback;
+```
+
+**タスクの優先度。優先度の高いタスクは、優先度の低いタスクより先に実行されます。**
+
+```csharp
+int WorkPriority;
+```
+
+**`System.Threading.Thread` のスケジューリング優先度を指定します。**
+
+```csharp
+ThreadPriority ThreadPriority;
+```
+
+**スレッドプール内のスレッドのバックグラウンド実行状態を取得/設定します。**
+
+```csharp
+bool IsBackground;
+```
+
+**このタスクが依存するタスクのセット。すべての依存タスクが実行完了するまで、このタスクは開始されません。**
+
+```csharp
+ConcurrentSet<string> Dependents;
+```
+
+**[長時間実行タスク](Thread-Pool-Sizing#thread-starvation)かどうか。**
+
+```csharp
+bool LongRunning;
+```
+
+**実行が失敗した場合、このタスクを再試行するかどうか。**
+
+```csharp
+RetryOption RetryOption;
+```
+
+**タスクの結果を保存するかどうか。**
+
+```csharp
+bool StorageResult;
+```

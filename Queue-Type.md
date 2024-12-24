@@ -1,0 +1,35 @@
+## 先入先出 | 後入先出
+
+`QueueType` を設定することで、スレッドプールが先入先出 (FIFO) もしくは後入先出 (LIFO) のいずれの方式で動作するかを決定できます。これにより、さまざまなビジネス要件に対応できます。  
+デフォルト値は FIFO です。  
+
+```csharp
+powerPool.PowerPoolOption = new PowerPoolOption()
+{
+    QueueType = QueueType.LIFO,
+};
+```
+
+## カスタマイズ
+
+`PowerPoolOption.CustomQueueFactory` を設定した場合、`QueueType` が設定されているかどうかに関わらず、`PowerThreadPool` はカスタムキュータイプのインスタンスを使用して作業項目を管理します。  
+カスタムキュータイプは、`IStealablePriorityCollection<string>` インターフェースを継承する必要があります。このインターフェースには、以下の3つの関数が含まれています。
+
+### 関数
+
+**指定された優先度を持つ項目をコレクションに設定します。**  
+```csharp
+void Set(T item, int priority);
+```
+
+**コレクションから優先度の最も高い項目を取得して削除します。**  
+**この関数は通常、所有スレッドによって呼び出され、次の作業を取得します。**  
+```csharp
+T Get();
+```
+
+**コレクションから優先度の最も低い項目を盗み、削除します。**  
+**この関数は通常、他のスレッドによって呼び出され、所有スレッドから作業を盗むために使用されます。**  
+```csharp
+T Steal();
+```

@@ -1,0 +1,1 @@
+**[English wiki](https://github.com/ZjzMisaka/PowerThreadPool/wiki) | [中文wiki](https://github.com/ZjzMisaka/PowerThreadPool.zh-CN.Wiki/wiki) | [日本語wiki](https://github.com/ZjzMisaka/PowerThreadPool.ja-JP.Wiki/wiki)**

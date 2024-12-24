@@ -1,0 +1,62 @@
+## プロパティ
+
+**スレッドプールがサポートする最大スレッド数.**  
+```csharp
+int MaxThreads;
+```
+
+**スレッドプール内でスレッドを破棄するオプション.**  
+```csharp
+DestroyThreadOption DestroyThreadOption;
+```
+
+**スレッドプール内の全タスクが許可される最大実行時間。この時間を超えるとタスクは終了されます.**  
+```csharp
+TimeoutOption Timeout;
+```
+
+**スレッドプール内の単一タスクが許可されるデフォルトの最大実行時間。この時間を超えるとタスクは終了されます.**  
+```csharp
+TimeoutOption DefaultWorkTimeout;
+```
+
+**設定された場合、スレッドプールが稼働中に定期的にトリガーされます.**  
+```csharp
+RunningTimerOption RunningTimerOption;
+```
+
+**タスクの実行が完了した後に呼び出されるデフォルトのコールバック関数.**  
+```csharp
+Action<ExecuteResult<object>> DefaultCallback;
+```
+
+**スレッドプールを一時停止した状態で起動する必要があるかどうかを示します.**  
+```csharp
+bool StartSuspended;
+```
+
+**先入先出 (FIFO) または 後入先出 (LIFO).**  
+```csharp
+QueueType QueueType;
+```
+
+**スレッドプールの起動時に結果ストレージをクリアするかどうかを決定します.**  
+```csharp
+bool ClearResultStorageWhenPoolStart;
+```
+
+**スレッドプールの起動時に失敗したタスクの記録をクリアするかどうかを決定します.**  
+```csharp
+bool ClearFailedWorkRecordWhenPoolStart;
+```
+
+**型が `IStealablePriorityCollection<T>` の `string` ジェネリックインスタンスを作成するためのファクトリ関数.**  
+```csharp
+Func<IStealablePriorityCollection<string>> CustomQueueFactory;
+```
+
+## 列挙型 (Enum)
+
+```csharp
+enum QueueType { FIFO, LIFO };
+```

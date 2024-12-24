@@ -1,0 +1,48 @@
+## [ホーム](Home)
+
+### 特性
+- [スレッドプール制御 | タスク制御](Work-Control)
+    - [停止](Work-Control#pause-resume-stop)
+    - [一時停止](Work-Control#pause-resume-stop)
+    - [再開](Work-Control#pause-resume-stop)
+    - [強制停止](Work-Control#force-stop)
+    - [待機](Work-Control#wait)
+    - [取得](Work-Control#fetch)
+    - [キャンセル](Work-Control#cancel)
+- [スレッドプールの動的調整](Thread-Pool-Sizing)
+    - [アイドルスレッドの自動破棄](DestroyThreadOption)
+    - [スレッド飢餓対策 (長時間実行タスク対応)](Thread-Pool-Sizing#thread-starvation)
+- [タスクコールバック | デフォルトコールバック](Callback)
+- [並列実行](Parallel-Execution)
+    - [ループ](Parallel-Execution#For)
+    - [イテレーション](Parallel-Execution#ForEach)
+- [タスク優先度 | スレッド優先度](Priority)
+- [エラー処理](Error-Handling)
+    - [リトライ](Retry)
+- [タスクタイムアウト | 累積タスクタイムアウト](Timeout)
+- [タスク依存関係](Work-Dependency)
+- [タスクグループ](Work-Group)
+    - [グループ制御](Work-Group#group-control)
+    - [グループ関係](Group-Relation)
+- [イベント](Events)
+- [ランタイム状態](Runtime-Status)
+- [ランタイムタイマー](Running-Timer)
+- [キュータイプ (FIFO | LIFO | カスタム)](Queue-Type)
+- [負荷分散](https://en.wikipedia.org/wiki/Work_stealing)
+- [ロックフリー](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
+
+### [API概要](API-Summary)
+**コア**
+- [PowerPool](PowerPool)
+
+**戻り値**
+- [ExecuteResult (実行結果)](ExecuteResult)
+- [RetryInfo (リトライ情報)](RetryInfo)
+
+**設定**
+- [PowerPoolOption (スレッドプール設定)](PowerPoolOption)
+- [DestroyThreadOption (スレッド破棄設定)](DestroyThreadOption)
+- [WorkOption (タスク設定)](WorkOption)
+- [TimeoutOption (タイムアウト設定)](TimeoutOption)
+- [RetryOption (リトライ設定)](RetryOption)
+- [RunningTimerOption (ランタイムタイマー設定)](RunningTimerOption)
