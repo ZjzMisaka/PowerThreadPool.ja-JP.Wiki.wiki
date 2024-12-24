@@ -1,4 +1,4 @@
-`[WorkOption.RunningTimerOption](RunningTimerOption)` を設定した後、`Action<RunningTimerElapsedEventArgs> Elapsed` は時間間隔が経過したときにトリガーされますが、スレッドプールが実行状態にある場合にのみ発生します。
+[WorkOption.RunningTimerOption](RunningTimerOption) を設定した後、`Action<RunningTimerElapsedEventArgs> Elapsed` は時間間隔が経過したときにトリガーされますが、スレッドプールが実行状態にある場合にのみ発生します。
 
 ## RunningTimerElapsedEventArgs
 
