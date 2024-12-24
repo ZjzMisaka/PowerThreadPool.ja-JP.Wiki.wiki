@@ -63,5 +63,5 @@ string QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, 
 - アスタリスク (*) はオプションのパラメータを示します。これはWorkOptionまたはデリゲート（`Action<ExecuteResult<object>>` または `Action<ExecuteResult<TResult>>`）のいずれかであり、最初のパラメータがActionかFuncかによって異なります。 
 - 省略記号 (…) の箇所では、最大5つのジェネリック型パラメータを指定できます。 
 
-## 詳細
+## 分析
 [テストとパフォーマンス分析](Testing-And-Performance-Analysis) | [機能比較](Feature-Comparison)
