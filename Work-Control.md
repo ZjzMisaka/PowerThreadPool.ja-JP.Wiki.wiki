@@ -63,7 +63,7 @@ powerPool.Wait(id1);
 ----------------------------------------------------
 ## 詳細な説明  
 
-### Pause（一時停止）Resume（再開）Stop（停止）
+### Pause（一時停止） | Resume（再開） | Stop（停止）
 
 `Thread.Abort`、`Thread.Suspend`、`Thread.Resume` は予測不可能な動作を引き起こす可能性があり、新しい .NET バージョンでは非推奨になっています。そのため、PowerThreadPool ライブラリではこれらの API を使用してスレッドを制御しません。  
 PowerThreadPool は `CancellationTokenSource` と `ManualResetEvent` の操作をカプセル化し、協調的なスレッドプールとタスク制御を提供します。
