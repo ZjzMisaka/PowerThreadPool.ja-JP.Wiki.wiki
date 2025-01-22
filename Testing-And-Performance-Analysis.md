@@ -2,7 +2,7 @@
 
 PowerThreadPoolは[綿密なテスト](https://app.codecov.io/gh/ZjzMisaka/PowerThreadPool)を経ており、以下の成果を達成しました：
 
-- \> 99.5% のテストカバレッジ  
+- 100% のテストカバレッジ  
     [![Codecov](https://img.shields.io/codecov/c/github/ZjzMisaka/PowerThreadPool)](https://app.codecov.io/gh/ZjzMisaka/PowerThreadPool)  
 - Assertアサーションの広範な使用  
 
