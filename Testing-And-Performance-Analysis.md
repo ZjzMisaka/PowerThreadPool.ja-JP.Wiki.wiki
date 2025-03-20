@@ -22,6 +22,6 @@ Unknown processor
 ```
 | Method               | Mean     | Error     | StdDev    | Gen0    | Gen1    | Allocated |
 |--------------------- |---------:|----------:|----------:|--------:|--------:|----------:|
-| TestDotnetThreadPool | 1.366 ms | 0.0088 ms | 0.0082 ms |  1.9531 |       - |  31.45 KB |
-| TestSmartThreadPool  | 3.002 ms | 0.0557 ms | 0.0521 ms | 42.9688 | 39.0625 | 554.73 KB |
-| TestPowerThreadPool  | 3.020 ms | 0.0445 ms | 0.0394 ms | 66.4063 | 42.9688 | 820.16 KB |
+| TestDotnetThreadPool | 1.385 ms | 0.0137 ms | 0.0128 ms |  1.9531 |       - |  31.45 KB |
+| TestSmartThreadPool  | 3.097 ms | 0.0175 ms | 0.0163 ms | 42.9688 | 39.0625 | 554.73 KB |
+| TestPowerThreadPool  | 3.023 ms | 0.0278 ms | 0.0260 ms | 66.4063 | 35.1563 | 820.84 KB |
