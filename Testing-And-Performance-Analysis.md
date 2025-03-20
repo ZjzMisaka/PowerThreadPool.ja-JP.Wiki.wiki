@@ -13,15 +13,15 @@ PowerThreadPoolは[綿密なテスト](https://app.codecov.io/gh/ZjzMisaka/Power
 ### レポート
 ```
 
-BenchmarkDotNet v0.14.0, Windows 10 (10.0.19045.3570/22H2/2022Update)
-13th Gen Intel Core i5-13400, 1 CPU, 16 logical and 10 physical cores
-.NET SDK 9.0.100
-  [Host]     : .NET 8.0.11 (8.0.1124.51707), X64 RyuJIT AVX2
-  DefaultJob : .NET 8.0.11 (8.0.1124.51707), X64 RyuJIT AVX2
+BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.3476)
+Unknown processor
+.NET SDK 9.0.201
+  [Host]     : .NET 8.0.14 (8.0.1425.11118), X64 RyuJIT AVX2
+  DefaultJob : .NET 8.0.14 (8.0.1425.11118), X64 RyuJIT AVX2
 
 ```
 | Method               | Mean     | Error     | StdDev    | Gen0    | Gen1    | Allocated |
 |--------------------- |---------:|----------:|----------:|--------:|--------:|----------:|
-| TestDotnetThreadPool | 2.027 ms | 0.0289 ms | 0.0256 ms |       - |       - |  31.45 KB |
-| TestSmartThreadPool  | 3.688 ms | 0.0156 ms | 0.0146 ms | 50.7813 | 23.4375 | 554.73 KB |
-| TestPowerThreadPool  | 3.767 ms | 0.0132 ms | 0.0117 ms | 93.7500 | 23.4375 | 1014.3 KB |
+| TestDotnetThreadPool | 1.366 ms | 0.0088 ms | 0.0082 ms |  1.9531 |       - |  31.45 KB |
+| TestSmartThreadPool  | 3.002 ms | 0.0557 ms | 0.0521 ms | 42.9688 | 39.0625 | 554.73 KB |
+| TestPowerThreadPool  | 3.020 ms | 0.0445 ms | 0.0394 ms | 66.4063 | 42.9688 | 820.16 KB |
