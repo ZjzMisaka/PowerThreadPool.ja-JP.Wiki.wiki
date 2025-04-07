@@ -229,6 +229,7 @@ Group ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, s
 
 ### その他
 ```csharp
+void Start();
 void ClearResultStorage();
 void ClearResultStorage(string workID);
 void ClearResultStorage(IEnumerable<string> workIDList);
