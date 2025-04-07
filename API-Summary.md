@@ -42,6 +42,7 @@
 | For<TSource>(int start, int end, IList<TSource> source, Action<TSource, int> body, int step = 1, string groupName = null) | start から end までの反復処理を並列的に実行します。 | グループオブジェクト |
 | ForEach<TSource>(IEnumerable<TSource> source, Action<TSource> body, string groupName = null) | ソースコレクション内の各要素に対して並列的なループを作成し、指定された操作を実行します。 | グループオブジェクト |
 | ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null) | ソースコレクション内の各要素に対して並列的なループを作成し、指定された操作を実行します。 | グループオブジェクト |
+| Start() | スレッド プールの実行を開始します (PowerPoolOption.StartSuspended が true の場合のみ)。 | - |
 | ClearResultStorage() | 結果ストレージをクリアします。 | - |
 | ClearResultStorage(string workID) | 指定されたタスク ID の結果ストレージをクリアします。 | - |
 | ClearResultStorage(IEnumerable<string> workIDList) | 指定されたタスク ID リストの結果ストレージをクリアします。 | - |
