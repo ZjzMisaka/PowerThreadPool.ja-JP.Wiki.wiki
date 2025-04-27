@@ -13,7 +13,7 @@ PowerThreadPoolは[綿密なテスト](https://app.codecov.io/gh/ZjzMisaka/Power
 ### レポート
 ```
 
-BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.3476)
+BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.3775)
 Unknown processor
 .NET SDK 9.0.201
   [Host]     : .NET 8.0.14 (8.0.1425.11118), X64 RyuJIT AVX2
@@ -22,6 +22,6 @@ Unknown processor
 ```
 | Method               | Mean     | Error     | StdDev    | Gen0    | Gen1    | Allocated |
 |--------------------- |---------:|----------:|----------:|--------:|--------:|----------:|
-| TestDotnetThreadPool | 1.385 ms | 0.0137 ms | 0.0128 ms |  1.9531 |       - |  31.45 KB |
-| TestSmartThreadPool  | 3.097 ms | 0.0175 ms | 0.0163 ms | 42.9688 | 39.0625 | 554.73 KB |
-| TestPowerThreadPool  | 3.023 ms | 0.0278 ms | 0.0260 ms | 66.4063 | 35.1563 | 820.84 KB |
+| TestDotnetThreadPool | 1.367 ms | 0.0166 ms | 0.0138 ms |  1.9531 |       - |  31.45 KB |
+| TestSmartThreadPool  | 2.832 ms | 0.0041 ms | 0.0038 ms | 46.8750 | 19.5313 | 601.59 KB |
+| TestPowerThreadPool  | 2.854 ms | 0.0049 ms | 0.0046 ms | 39.0625 |  3.9063 | 507.96 KB |
