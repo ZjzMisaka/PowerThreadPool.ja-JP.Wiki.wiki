@@ -55,8 +55,14 @@ bool ClearFailedWorkRecordWhenPoolStart;
 Func<IStealablePriorityCollection<string>> CustomQueueFactory;
 ```
 
+**Work ID の種類.**
+```csharp
+WorkIDType WorkIDType;
+```
+
 ## 列挙型 (Enum)
 
 ```csharp
 enum QueueType { FIFO, LIFO };
+enum WorkIDType { LongIncrement, Guid };
 ```
