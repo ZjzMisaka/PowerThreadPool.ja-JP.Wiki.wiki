@@ -1,4 +1,4 @@
-## [ホーム](Home)
+## [ホーム](Home) | [DeepWiki](https://deepwiki.com/ZjzMisaka/PowerThreadPool/)
 
 ### 特性
 - [スレッドプール制御 | タスク制御](Work-Control)
