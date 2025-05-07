@@ -48,3 +48,4 @@
 - [TimeoutOption (タイムアウト設定)](TimeoutOption)
 - [RetryOption (リトライ設定)](RetryOption)
 - [RunningTimerOption (ランタイムタイマー設定)](RunningTimerOption)
+- [RejectOption (拒否ポリシー設定)](RejectOption)  
