@@ -55,7 +55,7 @@
 
 ## ポリシーの設定
 
-拒否戦略は、スレッドプールオプションの`RejectOption`プロパティ（通常は`PowerPoolOption.RejectOption`経由）で設定します。  
+拒否戦略は、スレッドプールオプションの`PowerPoolOption.RejectOption`プロパティで設定します。  
 これには以下が含まれます：
 
 - `ThreadQueueLimit`（int型）：  
