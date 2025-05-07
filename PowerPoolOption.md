@@ -60,6 +60,11 @@ Func<IStealablePriorityCollection<string>> CustomQueueFactory;
 WorkIDType WorkIDType;
 ```
 
+**拒否ポリシー.**
+```csharp
+RejectOption RejectOption;
+```
+
 ## 列挙型 (Enum)
 
 ```csharp
