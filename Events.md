@@ -56,6 +56,12 @@ event EventHandler<WorkStoppedEventArgs> WorkStopped;
 event EventHandler<WorkCanceledEventArgs> WorkCanceled;
 ```
 
+### WorkRejected
+タスクが拒否されたときにトリガーされます。  
+```csharp
+event EventHandler<WorkRejectedEventArgs> WorkRejected;
+```
+
 ### ErrorOccurred
 スレッドプール内または作業項目の実行中にエラーが発生したときにこのイベントがトリガーされます。このイベントは、エラーに関する詳細情報を提供します。  
 ```csharp
