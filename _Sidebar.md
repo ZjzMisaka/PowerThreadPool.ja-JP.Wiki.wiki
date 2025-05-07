@@ -13,6 +13,7 @@
     - [アイドルスレッドの自動破棄](DestroyThreadOption)
     - [スレッド飢餓対策 (長時間実行タスク対応)](Thread-Pool-Sizing#スレッド飢餓)
 - [タスクコールバック | デフォルトコールバック](Callback)
+- [拒否ポリシー](Rejection-Policy)
 - [並列実行](Parallel-Execution)
     - [ループ](Parallel-Execution#For)
     - [イテレーション](Parallel-Execution#ForEach)
