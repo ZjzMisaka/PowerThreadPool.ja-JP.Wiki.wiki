@@ -1,4 +1,4 @@
-## Properties
+## プロパティ
 **スレッドキューの制限。**  
 **キューがいっぱいの場合は、拒否ポリシーが使用されます。**
 ```csharp
@@ -8,7 +8,7 @@ int ThreadQueueLimit;
 ```csharp
 RejectType RejectType;
 ```
-## Enums
+## 列挙型
 ```csharp
 enum RejectType { AbortPolicy, CallerRunsPolicy, DiscardPolicy, DiscardOldestPolicy };
 ```
