@@ -10,7 +10,7 @@ PowerThreadPoolは[綿密なテスト](https://app.codecov.io/gh/ZjzMisaka/Power
 
 ## ベンチマークテスト
 
-### Async レポート
+### 同期 レポート
 50個のタスクを実行し、それぞれのタスクで3回 `await Task.Delay(10);` を実行する  
 ```
 
@@ -27,7 +27,7 @@ Unknown processor
 | TestSmartThreadPool  | 2.830 ms | 0.0036 ms | 0.0032 ms | 46.8750 | 19.5313 |  601.6 KB |
 | TestPowerThreadPool  | 2.842 ms | 0.0061 ms | 0.0057 ms | 39.0625 | 11.7188 | 499.08 KB |
 
-### Sync レポート
+### 非同期 レポート
 1,000個のタスクを実行し、それぞれのタスクで100,000回平方根計算を行う  
 ```
 
