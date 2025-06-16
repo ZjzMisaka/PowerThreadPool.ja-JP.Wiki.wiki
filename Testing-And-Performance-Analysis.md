@@ -11,7 +11,7 @@ PowerThreadPoolは[綿密なテスト](https://app.codecov.io/gh/ZjzMisaka/Power
 ## ベンチマークテスト
 
 ### 同期 レポート
-50個のタスクを実行し、それぞれのタスクで3回 `await Task.Delay(10);` を実行する  
+1,000個のタスクを実行し、それぞれのタスクで100,000回平方根計算を行う  
 ```
 
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.4061)
@@ -28,7 +28,7 @@ Unknown processor
 | TestPowerThreadPool  | 2.842 ms | 0.0061 ms | 0.0057 ms | 39.0625 | 11.7188 | 499.08 KB |
 
 ### 非同期 レポート
-1,000個のタスクを実行し、それぞれのタスクで100,000回平方根計算を行う  
+50個のタスクを実行し、それぞれのタスクで3回 `await Task.Delay(10);` を実行する  
 ```
 
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.4349)
