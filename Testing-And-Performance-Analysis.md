@@ -38,7 +38,8 @@ Unknown processor
   DefaultJob : .NET 8.0.14 (8.0.1425.11118), X64 RyuJIT AVX2
 
 ```
-| Method               | Mean        | Error     | StdDev    | Gen0   | Gen1   | Gen2   | Allocated |
-|--------------------- |------------:|----------:|----------:|-------:|-------:|-------:|----------:|
-| TestDotnetThreadPool | 46,726.6 μs | 158.44 μs | 148.21 μs |      - |      - |      - |  31.91 KB |
-| TestPowerThreadPool  | 46,682.6 μs | 179.31 μs | 158.96 μs |      - |      - |      - | 276.99 KB |
+| Method                  | Mean      | Error    | StdDev   | Allocated |
+|------------------------ |----------:|---------:|---------:|----------:|
+| TestTask                |  46.87 ms | 0.277 ms | 0.259 ms |  37.43 KB |
+| TestPowerThreadPool     |  46.91 ms | 0.181 ms | 0.160 ms | 277.07 KB |
+| TestPowerThreadPoolSync | 328.02 ms | 1.462 ms | 1.368 ms |  58.77 KB |
