@@ -62,6 +62,12 @@ event EventHandler<WorkCanceledEventArgs> WorkCanceled;
 event EventHandler<WorkRejectedEventArgs> WorkRejected;
 ```
 
+### WorkDiscarded
+タスクが破棄されたときにトリガーされます。
+```csharp
+event EventHandler<WorkDiscardedEventArgs> WorkDiscarded;
+```
+
 ### ErrorOccurred
 スレッドプール内または作業項目の実行中にエラーが発生したときにこのイベントがトリガーされます。このイベントは、エラーに関する詳細情報を提供します。  
 ```csharp
