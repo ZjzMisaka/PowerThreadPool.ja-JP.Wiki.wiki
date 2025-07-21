@@ -175,6 +175,10 @@ string QueueWorkItemAsync(Func<Task> asyncFunc, Action<ExecuteResult<object>> ca
 string QueueWorkItemAsync(Func<Task> asyncFunc, WorkOption option);
 string QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, Action<ExecuteResult<TResult>> callBack = null);
 string QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, WorkOption<TResult> option);
+string QueueWorkItemAsync(Func<Task> asyncFunc, out Task task, Action<ExecuteResult<object>> callBack = null);
+string QueueWorkItemAsync(Func<Task> asyncFunc, out Task task, WorkOption option);
+string QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, Action<ExecuteResult<TResult>> callBack = null);
+string QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, WorkOption<TResult> option);
 ```
 
 ### 制御
