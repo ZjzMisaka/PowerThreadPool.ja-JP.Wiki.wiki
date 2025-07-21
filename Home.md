@@ -9,7 +9,7 @@
 [![Codecov](https://img.shields.io/codecov/c/github/ZjzMisaka/PowerThreadPool?style=for-the-badge)](https://app.codecov.io/gh/ZjzMisaka/PowerThreadPool)
 [![CodeFactor](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool/badge?style=for-the-badge)](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool)
 
-PTPは、機能が豊富で高性能なロックフリースレッドプールです。細かいタスク制御、柔軟な並列処理、強力なエラーハンドリング能力を備え、さまざまなタスクを処理できる使いやすいAPIを提供します。  
+PTPは、機能が豊富で高性能なロックフリースレッドプールです。細かいタスク制御、柔軟な並列処理、強力なエラーハンドリング能力を備え、同期および非同期ワークロードの簡単な管理を実現します。  
 
 ## インストール
 プロジェクトでPowerThreadPoolを使用したい場合は、[Nugetから直接インストール](https://www.nuget.org/packages/PowerThreadPool/)できます。  
