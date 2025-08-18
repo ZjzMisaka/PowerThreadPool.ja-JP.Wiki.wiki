@@ -10,6 +10,7 @@
     - [待機](Work-Control#wait待機)
     - [取得](Work-Control#fetch取得)
     - [キャンセル](Work-Control#cancelキャンセル)
+- [分割統治アルゴリズム](Divide-And-Conquer)
 - [スレッドプールの動的調整](Thread-Pool-Sizing)
     - [アイドルスレッドの自動破棄](DestroyThreadOption)
     - [スレッド飢餓対策 (長時間実行タスク対応)](Thread-Pool-Sizing#スレッド飢餓)
