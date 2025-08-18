@@ -65,3 +65,14 @@ RetryOption RetryOption;
 ```csharp
 bool StorageResult;
 ```
+
+**可能であれば、作業をローカル ワーカーのキューに配置するかどうかを示します。**
+
+```csharp
+WorkPlacementPolicy WorkPlacementPolicy;
+```
+
+## 列挙型 (Enum)
+```csharp
+enum WorkPlacementPolicy { PreferLocalWorker, PreferIdleThenLocal, PreferIdleThenLeastLoaded };
+```
