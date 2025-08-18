@@ -65,6 +65,11 @@ WorkIDType WorkIDType;
 RejectOption RejectOption;
 ```
 
+**true の場合、スレッド プールは一度に 1 つの作業のみを奪います.**
+```csharp
+boolStealOneWorkOnly;
+```
+
 ## 列挙型 (Enum)
 
 ```csharp
