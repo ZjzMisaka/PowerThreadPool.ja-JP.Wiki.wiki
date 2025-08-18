@@ -5,21 +5,21 @@
 | PauseIfRequested() | タスクロジック内でこの関数を呼び出すと、ユーザーが Pause(...) を呼び出した場合に一時停止できます。 | - |
 | StopIfRequested(Func<bool> beforeStop = null) | タスクロジック内でこの関数を呼び出すと、ユーザーが Stop(...) を呼び出した場合に停止できます。<br>ロジックを終了するため、この関数は PowerThreadPool.Exceptions.WorkStopException をスローします。この例外をキャッチしないでください。<br>この方法でロジックを終了したくない場合 (例えば、非管理リソースを終了前に解放する必要がある場合)、CheckIfRequestedStop を使用することをお勧めします。 | - |
 | CheckIfRequestedStop() | タスクロジック内でこの関数を呼び出し、停止要求 (ユーザーが Stop(...) を呼び出した場合) を確認します。<br>true を返した場合、非管理リソースの解放などの事前操作を実行してから安全にロジックを終了できます。 | 停止要求の有無 |
-| Wait() | 呼び出し元スレッドをすべてのタスクが終了するまでブロックします。 | - |
-| Wait(string id) | 指定されたタスクが終了するまで呼び出し元スレッドをブロックします。 | タスクが実行されていない場合は false を返します |
-| Wait(IEnumerable<string> idList) | 指定されたタスクが終了するまで呼び出し元スレッドをブロックします。 | 実行されていないタスクのIDリストを返します |
-| WaitAsync() | すべてのタスクが終了するまでスレッドを非同期にブロックします。 | Task |
-| WaitAsync(string id) | 指定されたタスクが終了するまでスレッドを非同期にブロックします。 | (Task) タスクが実行されていない場合は false を返します |
-| WaitAsync(IEnumerable<string> idList) | 指定されたタスクが終了するまでスレッドを非同期にブロックします。 | (Task) 実行されていないタスクのIDリストを返します |
-| Fetch<TResult>(string id, bool removeAfterFetch = false) | タスクの結果を取得します。 | タスク結果 |
-| Fetch(string id, bool removeAfterFetch = false) | タスクの結果を取得します。 | タスク結果 |
-| Fetch<TResult>(IEnumerable<string> idList, bool removeAfterFetch = false) | タスクの結果を取得します。 | タスク結果 |
-| Fetch(IEnumerable<string> idList, bool removeAfterFetch = false) | タスクの結果を取得します。 | タスク結果 |
-| Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false) | 条件に基づいてタスクの結果を取得します。 | タスク結果のリストを返します |
-| FetchAsync<TResult>(string id, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
-| FetchAsync(string id, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
-| FetchAsync<TResult>(IEnumerable<string> idList, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
-| FetchAsync(IEnumerable<string> idList, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
+| Wait(bool helpWhileWaiting = false) | 呼び出し元スレッドをすべてのタスクが終了するまでブロックします。 | - |
+| Wait(string id, bool helpWhileWaiting = false) | 指定されたタスクが終了するまで呼び出し元スレッドをブロックします。 | タスクが実行されていない場合は false を返します |
+| Wait(IEnumerable<string> idList, bool helpWhileWaiting = false) | 指定されたタスクが終了するまで呼び出し元スレッドをブロックします。 | 実行されていないタスクのIDリストを返します |
+| WaitAsync(bool helpWhileWaiting = false) | すべてのタスクが終了するまでスレッドを非同期にブロックします。 | Task |
+| WaitAsync(string id, bool helpWhileWaiting = false) | 指定されたタスクが終了するまでスレッドを非同期にブロックします。 | (Task) タスクが実行されていない場合は false を返します |
+| WaitAsync(IEnumerable<string> idList, bool helpWhileWaiting = false) | 指定されたタスクが終了するまでスレッドを非同期にブロックします。 | (Task) 実行されていないタスクのIDリストを返します |
+| Fetch<TResult>(string id, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
+| Fetch(string id, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
+| Fetch<TResult>(IEnumerable<string> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
+| Fetch(IEnumerable<string> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
+| Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false) | 条件に基づいてタスクの結果を取得します。 | タスク結果のリストを返します |
+| FetchAsync<TResult>(string id, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
+| FetchAsync(string id, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
+| FetchAsync<TResult>(IEnumerable<string> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
+| FetchAsync(IEnumerable<string> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
 | Stop(bool forceStop = false) | すべてのタスクを停止します。forceStop が true の場合、Thread.Interrupt() を呼び出します。 | スレッドが実行されていない場合は false を返します |
 | Stop(string id, bool forceStop = false) | ID に基づいてタスクを停止します。forceStop が true の場合、Thread.Interrupt() を呼び出します。 | タスクが存在しない、または完了している場合は false を返します |
 | Stop(IEnumerable<string> idList, bool forceStop = false) | ID リストに基づいてタスクを停止します。forceStop が true の場合、Thread.Interrupt() を呼び出します。 | 存在しない、または未完了のタスクの ID リストを返します |
