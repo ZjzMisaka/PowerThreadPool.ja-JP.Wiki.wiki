@@ -12,12 +12,12 @@ DestroyThreadOption DestroyThreadOption;
 
 **スレッドプール内の全タスクが許可される最大実行時間。この時間を超えるとタスクは終了されます.**  
 ```csharp
-TimeoutOption Timeout;
+TimeoutOption TimeoutOption;
 ```
 
 **スレッドプール内の単一タスクが許可されるデフォルトの最大実行時間。この時間を超えるとタスクは終了されます.**  
 ```csharp
-TimeoutOption DefaultWorkTimeout;
+TimeoutOption DefaultWorkTimeoutOption;
 ```
 
 **設定された場合、スレッドプールが稼働中に定期的にトリガーされます.**  
