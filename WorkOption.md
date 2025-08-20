@@ -63,7 +63,7 @@ RetryOption RetryOption;
 **タスクの結果を保存するかどうか。**
 
 ```csharp
-bool StorageResult;
+bool ShouldStoreResult;
 ```
 
 **可能であれば、作業をローカル ワーカーのキューに配置するかどうかを示します。**
