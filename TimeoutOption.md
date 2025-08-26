@@ -3,7 +3,7 @@
 ```csharp
 int Duration;
 ```
-**`forceStop` が `true` に設定されている場合、`Thread.Interrupt()` と `Thread.Join()` が呼び出されます。**  
+**`forceStop` が `true` に設定されている場合、`Thread.Interrupt()` が呼び出されます。**  
 ```csharp
 bool ForceStop;
 ```
