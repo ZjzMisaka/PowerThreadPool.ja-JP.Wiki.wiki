@@ -23,9 +23,9 @@ Unknown processor
 ```
 | Method               | Mean     | Error     | StdDev    | Gen0    | Gen1    | Allocated |
 |--------------------- |---------:|----------:|----------:|--------:|--------:|----------:|
-| TestDotnetThreadPool | 1.375 ms | 0.0269 ms | 0.0251 ms |  1.9531 |       - |  31.45 KB |
-| TestSmartThreadPool  | 2.830 ms | 0.0036 ms | 0.0032 ms | 46.8750 | 19.5313 |  601.6 KB |
-| TestPowerThreadPool  | 2.842 ms | 0.0061 ms | 0.0057 ms | 39.0625 | 11.7188 | 499.08 KB |
+| TestDotnetThreadPool | 1.354 ms | 0.0076 ms | 0.0063 ms |  1.9531 |       - |  31.45 KB |
+| TestSmartThreadPool  | 2.820 ms | 0.0035 ms | 0.0031 ms | 46.8750 | 19.5313 |  601.6 KB |
+| TestPowerThreadPool  | 2.826 ms | 0.0091 ms | 0.0085 ms | 35.1563 | 11.7188 | 470.68 KB |
 
 ### 非同期 レポート
 50個のタスクを実行し、それぞれのタスクで3回 `await Task.Delay(10);` を実行する  
@@ -40,6 +40,6 @@ Unknown processor
 ```
 | Method                  | Mean      | Error    | StdDev   | Allocated |
 |------------------------ |----------:|---------:|---------:|----------:|
-| TestTask                |  46.87 ms | 0.277 ms | 0.259 ms |  37.43 KB |
-| TestPowerThreadPool     |  46.91 ms | 0.181 ms | 0.160 ms | 277.07 KB |
-| TestPowerThreadPoolSync | 328.02 ms | 1.462 ms | 1.368 ms |  58.77 KB |
+| TestTask                |  46.62 ms | 0.211 ms | 0.176 ms |  37.43 KB |
+| TestPowerThreadPool     |  46.65 ms | 0.189 ms | 0.158 ms | 280.61 KB |
+| TestPowerThreadPoolSync | 327.38 ms | 1.340 ms | 1.253 ms |  57.66 KB |
