@@ -9,7 +9,7 @@
 [![Codecov](https://img.shields.io/codecov/c/github/ZjzMisaka/PowerThreadPool?style=for-the-badge)](https://app.codecov.io/gh/ZjzMisaka/PowerThreadPool)
 [![CodeFactor](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool/badge?style=for-the-badge)](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool)
 
-PTPは、機能が豊富で高性能なロックフリースレッドプールです。細かいタスク制御、柔軟な並列処理、強力なエラーハンドリング能力を備え、同期および非同期ワークロードの簡単な管理を実現します。  
+PTPは、機能が豊富で高性能な低競合スレッドプールです。細かいタスク制御、柔軟な並列処理、強力なエラーハンドリング能力を備え、同期および非同期ワークロードの簡単な管理を実現します。  
 
 ## パッケージ作成
 ```ps1
