@@ -33,7 +33,7 @@
 - [ランタイムタイマー](Running-Timer)
 - [キュータイプ (FIFO | LIFO | カスタム)](Queue-Type)
 - [負荷分散](https://en.wikipedia.org/wiki/Work_stealing)
-- [ロックフリー](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
+- [低競合設計](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
 
 ### [API概要](API-Summary)
 **コア**
