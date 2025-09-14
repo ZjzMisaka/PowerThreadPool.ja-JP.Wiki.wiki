@@ -9,7 +9,7 @@
 [![Codecov](https://img.shields.io/codecov/c/github/ZjzMisaka/PowerThreadPool?style=for-the-badge)](https://app.codecov.io/gh/ZjzMisaka/PowerThreadPool)
 [![CodeFactor](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool/badge?style=for-the-badge)](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool)
 
-PTPは、機能が豊富で高性能な低競合スレッドプールです。細かいタスク制御、柔軟な並列処理、強力なエラーハンドリング能力を備え、同期および非同期ワークロードの簡単な管理を実現します。  
+同期および非同期のワークロードを容易に管理できる、包括的で効率的、かつ低競合のスレッドプールです。細かな作業制御、柔軟な並行性、そして堅牢なエラー処理を提供します。  
 
 ## パッケージ作成
 ```ps1
@@ -22,7 +22,7 @@ powershell -File build.ps1 -Version {Version}
 
 ## 使い方
 ### すぐ使える: 簡単なタスクを実行  
-PowerThreadPool は、すぐに使えるように設計されています。単純なタスクであれば、複雑な設定なしにすぐに始められます。  
+PTP は、すぐに使えるように設計されています。単純なタスクであれば、複雑な設定なしにすぐに始められます。  
 ```csharp
 PowerPool powerPool = new PowerPool();
 // Sync
