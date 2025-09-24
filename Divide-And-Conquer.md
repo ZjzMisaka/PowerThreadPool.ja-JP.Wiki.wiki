@@ -39,7 +39,7 @@ var opt = new WorkOption<long>
     WorkPlacementPolicy = WorkPlacementPolicy.PreferLocalWorker
 };
 
-string id = pool.QueueWorkItem<long>(() => /* compute */, opt);
+WorkID id = pool.QueueWorkItem<long>(() => /* compute */, opt);
 ```
 
 - プールワーカー内部で動く再帰メソッドでは、PreferLocalWorker が一般に最良の性能と局所性をもたらします。
@@ -65,7 +65,7 @@ var options = new PowerPoolOption
 - PowerPool.Wait(helpWhileWaiting: true)
 - Work.Wait(helpWhileWaiting: true)
 - Fetch<TResult>(id, removeAfterFetch: ..., helpWhileWaiting: true)
-- Fetch<TResult>(IEnumerable<string>, ...)
+- Fetch<TResult>(IEnumerable<WorkID>, ...)
 - Group.Wait(helpWhileWaiting: true)
 - Group.Fetch(..., helpWhileWaiting: true)
 
@@ -101,7 +101,7 @@ long Solve(int l, int r)
     };
 
     // 片側をエンキュー
-    string rightId = pool.QueueWorkItem(() => Solve(m + 1, r), opt);
+    WorkID rightId = pool.QueueWorkItem(() => Solve(m + 1, r), opt);
 
     // もう片側をインラインで計算
     long left = Solve(l, m);
@@ -115,7 +115,7 @@ long Solve(int l, int r)
 
 ### すべてプール内で実行: トップレベルの作業が再帰をエンキューし、メインスレッドは help 付きで待機
 ```csharp
-string rootId = pool.QueueWorkItem<long>(() => Solve(0, n - 1), new WorkOption<long>
+WorkID rootId = pool.QueueWorkItem<long>(() => Solve(0, n - 1), new WorkOption<long>
 {
     ShouldStoreResult = true,
     WorkPlacementPolicy = WorkPlacementPolicy.PreferIdleThenLocal
@@ -148,7 +148,7 @@ var opt = new WorkOption<long>
     WorkPlacementPolicy = WorkPlacementPolicy.PreferLocalWorker
 };
 
-string id = pool.QueueWorkItem<long>(() => /* subproblem */, opt);
+WorkID id = pool.QueueWorkItem<long>(() => /* subproblem */, opt);
 
 // 後で
 var grp = pool.GetGroup(groupName);
