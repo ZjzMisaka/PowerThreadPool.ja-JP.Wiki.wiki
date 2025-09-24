@@ -1,11 +1,11 @@
 `WorkOption.Dependents` が設定されている場合、すべての依存タスクが完了するまで、そのタスクは開始されません。
 
 ```csharp
-string id0 = powerPool.QueueWorkItem(() =>
+WorkID id0 = powerPool.QueueWorkItem(() =>
 {
     // 何らかの処理
 });
-string id1 = powerPool.QueueWorkItem(() =>
+WorkID id1 = powerPool.QueueWorkItem(() =>
 {
     // 何らかの処理
 });
@@ -16,7 +16,7 @@ powerPool.QueueWorkItem(() =>
 },
 new WorkOption()
 {
-    Dependents = new ConcurrentSet<string>() { id0, id1 }
+    Dependents = new ConcurrentSet<WorkID>() { id0, id1 }
 });
 ```
 
