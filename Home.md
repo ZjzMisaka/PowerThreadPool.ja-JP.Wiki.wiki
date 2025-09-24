@@ -86,16 +86,16 @@ powerPool.QueueWorkItemAsync(async () =>
 
 ### リファレンス
 ``` csharp
-string QueueWorkItem<T1, ...>(Action<T1, ...> action, T1 param1, ..., *);
-string QueueWorkItem(Action action, *);
-string QueueWorkItem(Action<object[]> action, object[] param, *);
-string QueueWorkItem<T1, ..., TResult>(Func<T1, ..., TResult> function, T1 param1, ..., *);
-string QueueWorkItem<TResult>(Func<TResult> function, *);
-string QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, *);
-string QueueWorkItemAsync(Func<Task> asyncFunc, *);
-string QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, *);
-string QueueWorkItemAsync(Func<Task> asyncFunc, out Task task, *);
-string QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, *);
+WorkID QueueWorkItem<T1, ...>(Action<T1, ...> action, T1 param1, ..., *);
+WorkID QueueWorkItem(Action action, *);
+WorkID QueueWorkItem(Action<object[]> action, object[] param, *);
+WorkID QueueWorkItem<T1, ..., TResult>(Func<T1, ..., TResult> function, T1 param1, ..., *);
+WorkID QueueWorkItem<TResult>(Func<TResult> function, *);
+WorkID QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, *);
+WorkID QueueWorkItemAsync(Func<Task> asyncFunc, *);
+WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, *);
+WorkID QueueWorkItemAsync(Func<Task> asyncFunc, out Task task, *);
+WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, *);
 ```
 - アスタリスク (*) はオプションのパラメータを示します。これはWorkOptionまたはデリゲート（`Action<ExecuteResult<object>>` または `Action<ExecuteResult<TResult>>`）のいずれかであり、最初のパラメータがActionかFuncかによって異なります。 
 - 省略記号 (…) の箇所では、最大5つのジェネリック型パラメータを指定できます。 
