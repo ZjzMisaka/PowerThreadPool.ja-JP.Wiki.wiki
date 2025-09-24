@@ -50,9 +50,9 @@ bool ClearResultStorageWhenPoolStart;
 bool ClearFailedWorkRecordWhenPoolStart;
 ```
 
-**型が `IStealablePriorityCollection<T>` の `string` ジェネリックインスタンスを作成するためのファクトリ関数.**  
+**型が `IStealablePriorityCollection<T>` の `WorkItemBase` ジェネリックインスタンスを作成するためのファクトリ関数.**  
 ```csharp
-Func<IStealablePriorityCollection<string>> CustomQueueFactory;
+Func<IStealablePriorityCollection<WorkItemBase>> CustomQueueFactory;
 ```
 
 **Work ID の種類.**
