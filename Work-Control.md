@@ -28,7 +28,7 @@
 ```csharp
 PowerPool powerPool = new PowerPool();
 
-string id0 = powerPool.QueueWorkItem(() =>
+WorkID id0 = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
@@ -47,7 +47,7 @@ powerPool.Stop();
 powerPool.Wait();
 ExecuteResult<bool> result = await resultTask;
 
-string id1 = powerPool.QueueWorkItem(() =>
+WorkID id1 = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
@@ -83,7 +83,7 @@ PowerThreadPool は `CancellationTokenSource` と `ManualResetEvent` の操作�
   この方法でタスクを停止すると、`WorkStopped` イベントはトリガーされず、タスクが正常に完了したと見なされます。  
 
 ```csharp
-string workID = powerPool.QueueWorkItem(() =>
+WorkID workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
@@ -95,7 +95,7 @@ string workID = powerPool.QueueWorkItem(() =>
 ```
 
 ```csharp
-string workID = powerPool.QueueWorkItem(() =>
+WorkID workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
@@ -118,7 +118,7 @@ string workID = powerPool.QueueWorkItem(() =>
 ```
 
 ```csharp
-string workID = powerPool.QueueWorkItem(() =>
+WorkID workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
@@ -151,7 +151,7 @@ powerPool.Stop(workIDList);
 この方法で停止したスレッドは破棄され、再利用されません。  
 
 ```csharp
-string workID = powerPool.QueueWorkItem(() =>
+WorkID workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
