@@ -1,7 +1,7 @@
 ## プロパティ
 [読み取り専用] **タスクID.**
 ```csharp
-string ID;
+WorkID ID;
 ```
 [読み取り専用] **タスクの戻り値.**
 ```csharp
