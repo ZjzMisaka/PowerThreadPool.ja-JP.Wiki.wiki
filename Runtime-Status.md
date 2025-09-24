@@ -28,7 +28,7 @@ int WaitingWorkCount;
 [読み取り専用]  
 **待機中のタスク ID のリスト**  
 ```csharp
-IEnumerable<string> WaitingWorkList;
+IEnumerable<WorkID> WaitingWorkList;
 ```
 
 [読み取り専用]  
@@ -42,7 +42,7 @@ int FailedWorkCount;
 **失敗したタスク ID のリスト**  
 スレッドプールが再起動されると、このリストはクリアされます。  
 ```csharp
-IEnumerable<string> FailedWorkList;
+IEnumerable<WorkID> FailedWorkList;
 ```
 
 [読み取り専用]  
