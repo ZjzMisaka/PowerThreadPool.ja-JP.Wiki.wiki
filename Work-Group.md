@@ -29,8 +29,8 @@ string Name;
 
 |名前|説明|戻り値|
 |---|---|---|
-|Add(string workID)|タスクをグループに追加します。|タスクが存在しない場合は `false` を返します。 <br />`WorkOption.Group` を変更します。|
-|Remove(string workID)|グループからタスクを削除します。|タスクが存在しないか、またはタスクがそのグループに属していない場合は `false` を返します。|
+|Add(WorkID workID)|タスクをグループに追加します。|タスクが存在しない場合は `false` を返します。 <br />`WorkOption.Group` を変更します。|
+|Remove(WorkID workID)|グループからタスクを削除します。|タスクが存在しないか、またはタスクがそのグループに属していない場合は `false` を返します。|
 |Wait(bool helpWhileWaiting = false)|そのグループ内のすべてのタスクが完了するまで待機します。||
 |WaitAsync(bool helpWhileWaiting = false)|そのグループ内のすべてのタスクが完了するまで非同期で待機します。||
 |Fetch<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|タスクの結果を取得します。|タスクの結果リストを返します。|
