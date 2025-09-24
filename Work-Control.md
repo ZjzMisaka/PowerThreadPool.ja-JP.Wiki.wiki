@@ -7,7 +7,9 @@
 **Resume(...)**  
 スレッドプールまたはタスクを再開します。引数として `work id(s)` を使用できます。  
 **Stop(...)**  
-スレッドプールまたはタスクを停止します。引数として `work id(s)` と `強制停止フラグ` を使用できます。  
+スレッドプールまたはタスクを停止します。引数として `work id(s)` を使用できます。  
+**ForceStop(...)**  
+スレッドプールまたはタスクを強制停止します。引数として `work id(s)` を使用できます。  
 **Wait\[Async\](...)**  
 スレッドプールまたはタスクの完了を待機します。引数として `work id(s)` と `待機中のヘルプフラグ` を使用できます。  
 **Fetch\[Async\](...)**  
@@ -144,7 +146,7 @@ powerPool.Stop(workIDList);
 
 #### 強制停止
 
-`Stop` 関数がブール引数（つまり `forceStop`）を `true` として受け取る場合、タスクロジック内に `StopIfRequested(...)` が挿入されていなくてもスレッドを停止できます。これは `Thread.Interrupt()` が呼び出されるためです。スレッドプールは `ThreadInterruptedException` をキャッチした後、スレッドを即座に終了します。  
+`ForceStop` は、タスクロジック内に `StopIfRequested(...)` が挿入されていなくてもスレッドを停止できます。これは `Thread.Interrupt()` が呼び出されるためです。スレッドプールは `ThreadInterruptedException` をキャッチした後、スレッドを即座に終了します。  
 この方法は `Thread.Abort` よりも安全ですが、ビジネスロジックの観点からすると予測不可能な結果を引き起こす可能性があり、スレッドを終了するのに必要な時間を保証できません。そのため、**強制停止は可能な限り避けるべきです**。  
 この方法で停止したスレッドは破棄され、再利用されません。  
 
@@ -159,9 +161,9 @@ string workID = powerPool.QueueWorkItem(() =>
 ```
 
 ```csharp
-powerPool.Stop(true);
-powerPool.Stop(workID, true);
-powerPool.Stop(workIDList, true);
+powerPool.ForceStop();
+powerPool.ForceStop(workID);
+powerPool.ForceStop(workIDList);
 ```
 
 ### Wait（待機）
