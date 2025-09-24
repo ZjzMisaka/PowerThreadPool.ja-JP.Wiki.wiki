@@ -23,9 +23,9 @@ Unknown processor
 ```
 | Method               | Mean     | Error     | StdDev    | Gen0    | Gen1    | Allocated |
 |--------------------- |---------:|----------:|----------:|--------:|--------:|----------:|
-| TestDotnetThreadPool | 1.342 ms | 0.0086 ms | 0.0076 ms |  1.9531 |       - |  31.46 KB |
-| TestSmartThreadPool  | 2.821 ms | 0.0049 ms | 0.0046 ms | 46.8750 | 19.5313 |  601.6 KB |
-| TestPowerThreadPool  | 2.816 ms | 0.0042 ms | 0.0039 ms | 35.1563 | 11.7188 | 459.42 KB |
+| TestDotnetThreadPool | 1.357 ms | 0.0119 ms | 0.0111 ms |  1.9531 |       - |  31.46 KB |
+| TestSmartThreadPool  | 2.821 ms | 0.0045 ms | 0.0042 ms | 46.8750 | 19.5313 |  601.6 KB |
+| TestPowerThreadPool  | 2.795 ms | 0.0055 ms | 0.0051 ms | 35.1563 |  7.8125 | 451.46 KB |
 
 
 ### 非同期 レポート
@@ -41,6 +41,6 @@ Unknown processor
 ```
 | Method                  | Mean      | Error    | StdDev   | Allocated |
 |------------------------ |----------:|---------:|---------:|----------:|
-| TestTask                |  46.66 ms | 0.169 ms | 0.158 ms |  37.43 KB |
-| TestPowerThreadPool     |  46.60 ms | 0.192 ms | 0.179 ms | 264.02 KB |
-| TestPowerThreadPoolSync | 326.26 ms | 0.937 ms | 0.831 ms |  57.41 KB |
+| TestTask                |  46.47 ms | 0.266 ms | 0.235 ms |  37.43 KB |
+| TestPowerThreadPool     |  46.42 ms | 0.288 ms | 0.270 ms | 263.94 KB |
+| TestPowerThreadPoolSync | 325.16 ms | 1.714 ms | 1.604 ms |  57.41 KB |
