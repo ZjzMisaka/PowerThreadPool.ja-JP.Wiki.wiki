@@ -39,6 +39,7 @@ string Name;
 |FetchAsync<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|タスクの結果を非同期で取得します。|タスクの結果リストを返します。|
 |FetchAsync(bool removeAfterFetch = false, bool helpWhileWaiting = false)|タスクの結果を非同期で取得します。|タスクの結果リストを返します。|
 |Stop(bool forceStop = false)|そのグループ内のすべてのタスクを停止します。|実行中のスレッドがない場合は `false` を返します。|
+|ForceStop(bool forceStop = false)|そのグループ内のすべてのタスクを強制停止します。|実行中のスレッドがない場合は `false` を返します。|
 |Pause()|そのグループ内のすべてのタスクを一時停止します。|存在しないタスクのIDリストを返します。|
 |Resume()|そのグループ内のすべてのタスクを再開します。|存在しないタスクのIDリストを返します。|
 |Cancel()|そのグループ内のすべてのタスクをキャンセルします。|存在しないタスクのIDリストを返します。|
