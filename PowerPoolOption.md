@@ -70,6 +70,11 @@ RejectOption RejectOption;
 bool StealOneWorkOnly;
 ```
 
+**使用状況メトリクスの収集（回数や継続時間を含む）が有効かどうかを示します。**
+```csharp
+bool EnableStatisticsCollection;
+```
+
 ## 列挙型 (Enum)
 
 ```csharp
