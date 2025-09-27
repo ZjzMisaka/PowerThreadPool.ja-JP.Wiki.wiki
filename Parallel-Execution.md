@@ -102,7 +102,7 @@
 `StopWatching` は、監視可能なコレクションの変化を監視する作業を停止します。このメソッドは、コレクションの更新を処理する必要がなくなった場合や、関連するタスクを中止する必要がある場合に便利です。
 
 ### オーバーロード
-1. `StopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false, bool forceStop = false)`  
+1. `StopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)`  
    監視可能なコレクションの変化を監視する作業を停止します。
    ```csharp
    // Watch 後の操作
