@@ -41,6 +41,6 @@ Unknown processor
 ```
 | Method                  | Mean      | Error    | StdDev   | Allocated |
 |------------------------ |----------:|---------:|---------:|----------:|
-| TestTask                |  46.56 ms | 0.199 ms | 0.186 ms |  37.43 KB |
-| TestPowerThreadPool     |  46.52 ms | 0.282 ms | 0.264 ms | 263.78 KB |
-| TestPowerThreadPoolSync | 326.07 ms | 1.260 ms | 1.178 ms |  57.37 KB |
+| TestTask                |  46.58 ms | 0.246 ms | 0.230 ms |  37.43 KB |
+| TestPowerThreadPool     |  46.48 ms | 0.151 ms | 0.126 ms |  263.8 KB |
+| TestPowerThreadPoolSync | 325.98 ms | 1.151 ms | 1.077 ms |  57.59 KB |
