@@ -109,6 +109,13 @@
    powerPool.StopWatching(collection);
    ```
 
+2. `ForceStopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)`  
+    監視可能なコレクションの変化を監視する作業を強制停止します。
+    ```csharp
+    // After watching
+    powerPool.StopWatching(collection);
+    ```
+
 ### パラメータ
 - `source`：  
   監視を停止する対象の監視可能なコレクション（`ConcurrentObservableCollection<TSource>`）。
