@@ -11,9 +11,9 @@ TResult Result;
 ```csharp
 Status Status;
 ```
-[読み取り専用] **結果が見つからなかったかどうか.**
+[読み取り専用] **結果が見つかったかどうか.**
 ```csharp
-bool IsNotFound;
+bool IsFound;
 ```
 [読み取り専用] **実行が失敗した場合、ここに例外が格納されます.**
 ```csharp
