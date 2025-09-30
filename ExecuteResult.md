@@ -11,6 +11,10 @@ TResult Result;
 ```csharp
 Status Status;
 ```
+[読み取り専用] **結果が見つからなかったかどうか.**
+```csharp
+bool IsNotFound;
+```
 [読み取り専用] **実行が失敗した場合、ここに例外が格納されます.**
 ```csharp
 Exception Exception;
