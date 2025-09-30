@@ -16,10 +16,10 @@
 | Fetch<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
 | Fetch(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
 | Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false) | 条件に基づいてタスクの結果を取得します。 | タスク結果のリストを返します |
-| FetchAsync<TResult>(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
-| FetchAsync(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
-| FetchAsync<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
-| FetchAsync(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
+| FetchAsync<TResult>(WorkID id, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
+| FetchAsync(WorkID id, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
+| FetchAsync<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
+| FetchAsync(IEnumerable<WorkID> idList, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
 | Stop() | すべてのタスクを停止します。| スレッドが実行されていない場合は false を返します |
 | ForceStop() | すべてのタスクを強制停止します。Thread.Interrupt() を呼び出します。 | スレッドが実行されていない場合は false を返します |
 | Stop(WorkID id) | ID に基づいてタスクを停止します。 | タスクが存在しない、または完了している場合は false を返します |
