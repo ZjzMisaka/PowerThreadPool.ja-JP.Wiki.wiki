@@ -32,12 +32,18 @@ string Name;
 |Add(WorkID workID)|タスクをグループに追加します。|タスクが存在しない場合は `false` を返します。 <br />`WorkOption.Group` を変更します。|
 |Remove(WorkID workID)|グループからタスクを削除します。|タスクが存在しないか、またはタスクがそのグループに属していない場合は `false` を返します。|
 |Wait(bool helpWhileWaiting = false)|そのグループ内のすべてのタスクが完了するまで待機します。||
+|Wait(CancellationToken cancellationToken, bool helpWhileWaiting = false)|そのグループ内のすべてのタスクが完了するまで待機します。||
 |WaitAsync(bool helpWhileWaiting = false)|そのグループ内のすべてのタスクが完了するまで非同期で待機します。||
+|WaitAsync(CancellationToken cancellationToken, bool helpWhileWaiting = false)|そのグループ内のすべてのタスクが完了するまで非同期で待機します。||
 |Fetch<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|タスクの結果を取得します。|タスクの結果リストを返します。|
+|Fetch<TResult>(CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|タスクの結果を取得します。|タスクの結果リストを返します。|
 |Fetch(bool removeAfterFetch = false, bool helpWhileWaiting = false)|タスクの結果を取得します。|タスクの結果リストを返します。|
+|Fetch(CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|タスクの結果を取得します。|タスクの結果リストを返します。|
 |Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false)|タスクの結果を取得します。|タスクの結果リストを返します。|
 |FetchAsync<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|タスクの結果を非同期で取得します。|タスクの結果リストを返します。|
+|FetchAsync<TResult>(CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|タスクの結果を非同期で取得します。|タスクの結果リストを返します。|
 |FetchAsync(bool removeAfterFetch = false, bool helpWhileWaiting = false)|タスクの結果を非同期で取得します。|タスクの結果リストを返します。|
+|FetchAsync(CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|タスクの結果を非同期で取得します。|タスクの結果リストを返します。|
 |Stop(bool forceStop = false)|そのグループ内のすべてのタスクを停止します。|実行中のスレッドがない場合は `false` を返します。|
 |ForceStop(bool forceStop = false)|そのグループ内のすべてのタスクを強制停止します。|実行中のスレッドがない場合は `false` を返します。|
 |Pause()|そのグループ内のすべてのタスクを一時停止します。|存在しないタスクのIDリストを返します。|
