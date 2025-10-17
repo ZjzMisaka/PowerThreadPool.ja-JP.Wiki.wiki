@@ -6,20 +6,34 @@
 | StopIfRequested(Func<bool> beforeStop = null) | タスクロジック内でこの関数を呼び出すと、ユーザーが Stop(...) を呼び出した場合に停止できます。<br>ロジックを終了するため、この関数は PowerThreadPool.Exceptions.WorkStopException をスローします。この例外をキャッチしないでください。<br>この方法でロジックを終了したくない場合 (例えば、非管理リソースを終了前に解放する必要がある場合)、CheckIfRequestedStop を使用することをお勧めします。 | - |
 | CheckIfRequestedStop() | タスクロジック内でこの関数を呼び出し、停止要求 (ユーザーが Stop(...) を呼び出した場合) を確認します。<br>true を返した場合、非管理リソースの解放などの事前操作を実行してから安全にロジックを終了できます。 | 停止要求の有無 |
 | Wait(bool helpWhileWaiting = false) | 呼び出し元スレッドをすべてのタスクが終了するまでブロックします。 | - |
+| Wait(CancellationToken cancellationToken, bool helpWhileWaiting = false) | 呼び出し元スレッドをすべてのタスクが終了するまでブロックします。 | - |
 | Wait(WorkID id, bool helpWhileWaiting = false) | 指定されたタスクが終了するまで呼び出し元スレッドをブロックします。 | タスクが実行されていない場合は false を返します |
+| Wait(WorkID id, CancellationToken cancellationToken, bool helpWhileWaiting = false) | 指定されたタスクが終了するまで呼び出し元スレッドをブロックします。 | タスクが実行されていない場合は false を返します |
 | Wait(IEnumerable<WorkID> idList, bool helpWhileWaiting = false) | 指定されたタスクが終了するまで呼び出し元スレッドをブロックします。 | 実行されていないタスクのIDリストを返します |
+| Wait(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool helpWhileWaiting = false) | 指定されたタスクが終了するまで呼び出し元スレッドをブロックします。 | 実行されていないタスクのIDリストを返します |
 | WaitAsync(bool helpWhileWaiting = false) | すべてのタスクが終了するまでスレッドを非同期にブロックします。 | Task |
+| WaitAsync(CancellationToken cancellationToken, bool helpWhileWaiting = false) | すべてのタスクが終了するまでスレッドを非同期にブロックします。 | Task |
 | WaitAsync(WorkID id, bool helpWhileWaiting = false) | 指定されたタスクが終了するまでスレッドを非同期にブロックします。 | (Task) タスクが実行されていない場合は false を返します |
+| WaitAsync(WorkID id, CancellationToken cancellationToken, bool helpWhileWaiting = false) | 指定されたタスクが終了するまでスレッドを非同期にブロックします。 | (Task) タスクが実行されていない場合は false を返します |
 | WaitAsync(IEnumerable<WorkID> idList, bool helpWhileWaiting = false) | 指定されたタスクが終了するまでスレッドを非同期にブロックします。 | (Task) 実行されていないタスクのIDリストを返します |
+| WaitAsync(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool helpWhileWaiting = false) | 指定されたタスクが終了するまでスレッドを非同期にブロックします。 | (Task) 実行されていないタスクのIDリストを返します |
 | Fetch<TResult>(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
+| Fetch<TResult>(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
 | Fetch(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
+| Fetch(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
 | Fetch<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
+| Fetch<TResult>(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
 | Fetch(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
+| Fetch(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
 | Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false) | 条件に基づいてタスクの結果を取得します。 | タスク結果のリストを返します |
 | FetchAsync<TResult>(WorkID id, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
+| FetchAsync<TResult>(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
 | FetchAsync(WorkID id, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
+| FetchAsync(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
 | FetchAsync<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
+| FetchAsync<TResult>(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
 | FetchAsync(IEnumerable<WorkID> idList, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
+| FetchAsync(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false) | タスクの結果を非同期で取得します。 | (Task) タスク結果 |
 | Stop() | すべてのタスクを停止します。| スレッドが実行されていない場合は false を返します |
 | ForceStop() | すべてのタスクを強制停止します。Thread.Interrupt() を呼び出します。 | スレッドが実行されていない場合は false を返します |
 | Stop(WorkID id) | ID に基づいてタスクを停止します。 | タスクが存在しない、または完了している場合は false を返します |
