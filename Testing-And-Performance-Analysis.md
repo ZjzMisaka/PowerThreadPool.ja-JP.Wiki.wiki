@@ -10,19 +10,6 @@ PowerThreadPoolは[綿密なテスト](https://app.codecov.io/gh/ZjzMisaka/Power
 
 ## ベンチマークテスト
 
-## Unit Testing
-
-PowerThreadPool has been [meticulously tested](https://app.codecov.io/gh/ZjzMisaka/PowerThreadPool), achieving 
-
-- 100% test coverage  
-    [![Codecov](https://img.shields.io/codecov/c/github/ZjzMisaka/PowerThreadPool)](https://app.codecov.io/gh/ZjzMisaka/PowerThreadPool)  
-- Extensive use of Assert  
-
-to ensure robustness and reliability in various scenarios.
-
-
-## Benchmark
-
 ### BenchmarkSyncWork
 1,000個のタスクを実行し、それぞれのタスクで100,000回平方根計算を行う  
 ```
