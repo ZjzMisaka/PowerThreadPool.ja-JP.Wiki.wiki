@@ -23,9 +23,9 @@ Unknown processor
 ```
 | Method               | Mean     | Error     | StdDev    | Gen0    | Gen1    | Allocated |
 |--------------------- |---------:|----------:|----------:|--------:|--------:|----------:|
-| TestDotnetThreadPool | 2.725 ms | 0.0047 ms | 0.0041 ms |       - |       - |  31.46 KB |
-| TestSmartThreadPool  | 2.818 ms | 0.0038 ms | 0.0034 ms | 42.9688 | 39.0625 | 554.72 KB |
-| TestPowerThreadPool  | 2.784 ms | 0.0058 ms | 0.0055 ms | 31.2500 |  7.8125 | 428.21 KB |
+| TestDotnetThreadPool | 2.722 ms | 0.0147 ms | 0.0137 ms |       - |       - |  31.46 KB |
+| TestSmartThreadPool  | 2.821 ms | 0.0050 ms | 0.0047 ms | 42.9688 | 39.0625 | 554.72 KB |
+| TestPowerThreadPool  | 2.792 ms | 0.0047 ms | 0.0042 ms | 31.2500 |  7.8125 | 428.25 KB |
 
 ### BenchmarkSyncShortWork
 1,000,000個のタスクを実行し、それぞれのタスクで10回平方根計算を行う  
@@ -38,11 +38,11 @@ Unknown processor
   DefaultJob : .NET 8.0.19 (8.0.1925.36514), X64 RyuJIT AVX2
 
 ```
-| Method               | Mean       | Error    | StdDev    | Median     | Gen0       | Gen1      | Gen2     | Allocated |
-|--------------------- |-----------:|---------:|----------:|-----------:|-----------:|----------:|---------:|----------:|
-| TestDotnetThreadPool |   139.8 ms |  2.84 ms |   8.38 ms |   143.6 ms |  3250.0000 | 3000.0000 | 750.0000 |  30.52 MB |
-| TestSmartThreadPool  | 1,953.3 ms | 38.84 ms | 101.63 ms | 1,948.8 ms | 44000.0000 |         - |        - | 535.35 MB |
-| TestPowerThreadPool  |   257.5 ms |  3.89 ms |   3.45 ms |   257.9 ms | 34500.0000 | 8000.0000 |        - | 416.07 MB |
+| Method               | Mean       | Error    | StdDev   | Gen0       | Gen1      | Gen2     | Allocated |
+|--------------------- |-----------:|---------:|---------:|-----------:|----------:|---------:|----------:|
+| TestDotnetThreadPool |   144.1 ms |  3.50 ms | 10.31 ms |  3000.0000 | 2500.0000 | 750.0000 |  30.52 MB |
+| TestSmartThreadPool  | 1,828.5 ms | 28.56 ms | 25.32 ms | 44000.0000 |         - |        - | 535.55 MB |
+| TestPowerThreadPool  |   295.7 ms |  2.52 ms |  2.23 ms | 35000.0000 | 1500.0000 |        - | 417.91 MB |
 
 ### BenchmarkAsyncWork
 50個のタスクを実行し、それぞれのタスクで3回 `await Task.Delay(10);` を実行する  
@@ -57,9 +57,9 @@ Unknown processor
 ```
 | Method                  | Mean      | Error    | StdDev   | Allocated |
 |------------------------ |----------:|---------:|---------:|----------:|
-| TestTask                |  45.19 ms | 0.103 ms | 0.092 ms |  37.42 KB |
-| TestPowerThreadPool     |  45.08 ms | 0.087 ms | 0.077 ms | 261.38 KB |
-| TestPowerThreadPoolSync | 315.74 ms | 0.530 ms | 0.443 ms |  57.37 KB |
+| TestTask                |  46.42 ms | 0.297 ms | 0.278 ms |  37.43 KB |
+| TestPowerThreadPool     |  46.30 ms | 0.313 ms | 0.293 ms | 264.32 KB |
+| TestPowerThreadPoolSync | 325.21 ms | 1.137 ms | 1.008 ms |  57.37 KB |
 
 ### BenchmarkAsyncShortWork
 10,000個のタスクを実行し、それぞれのタスクで10回 `await Task.Delay(0);` を実行する  
@@ -72,8 +72,8 @@ Unknown processor
   DefaultJob : .NET 8.0.19 (8.0.1925.36514), X64 RyuJIT AVX2
 
 ```
-| Method                  | Mean     | Error     | StdDev    | Median   | Gen0      | Gen1     | Allocated |
-|------------------------ |---------:|----------:|----------:|---------:|----------:|---------:|----------:|
-| TestTask                | 1.936 ms | 0.0380 ms | 0.0686 ms | 1.949 ms |  121.0938 |  85.9375 |   1.45 MB |
-| TestPowerThreadPool     | 9.034 ms | 0.1675 ms | 0.1567 ms | 9.048 ms | 2515.6250 | 125.0000 |  30.04 MB |
-| TestPowerThreadPoolSync | 3.634 ms | 0.1442 ms | 0.4020 ms | 3.449 ms |  367.1875 |  85.9375 |   4.42 MB |
+| Method                  | Mean      | Error     | StdDev    | Gen0      | Gen1     | Allocated |
+|------------------------ |----------:|----------:|----------:|----------:|---------:|----------:|
+| TestTask                |  1.387 ms | 0.0273 ms | 0.0255 ms |  121.0938 |  87.8906 |   1.45 MB |
+| TestPowerThreadPool     | 13.426 ms | 0.9428 ms | 2.7798 ms | 2515.6250 | 328.1250 |  30.16 MB |
+| TestPowerThreadPoolSync |  4.501 ms | 0.0884 ms | 0.1825 ms |  367.1875 |  46.8750 |    4.4 MB |
