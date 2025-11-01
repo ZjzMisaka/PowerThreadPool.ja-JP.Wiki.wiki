@@ -31,6 +31,12 @@ public DateTime StartDateTime;
 ```csharp
 public DateTime EndDateTime;
 ```
+[読み取り専用]  
+**ワーカー上で作業コードが実行される実時間 (ウォールクロック時間) の合計を測定します,**  
+**外部I/Oの待機時間やスレッド外で中断されている時間は除外されます.**  
+```csharp
+public long Duration;
+```
 [読み取り専用] **リトライ情報.**
 ```csharp
 public RetryInfo RetryInfo;
