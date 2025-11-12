@@ -75,6 +75,11 @@ bool StealOneWorkOnly;
 bool EnableStatisticsCollection;
 ```
 
+**PTPがデックの所有権規約（所有者のみがボトムで操作し、他はトップから盗む）を強制するかどうかを示します。**
+```csharp
+bool EnforceDequeOwnership;
+```
+
 ## 列挙型 (Enum)
 
 ```csharp
