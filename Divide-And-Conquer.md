@@ -1,19 +1,19 @@
 ## D&C の最小構成
 
 ほとんどの D&C ワークロードでは、以下を使用します:
-- LIFO キューイング（再帰フロンティアに近い作業が先に実行される）
+- Deque キューイング（再帰フロンティアに近い作業が先に実行される）
 - 単一アイテムのスティール（キャッシュスラッシングを減らし、タスクのピンポンを抑制）
 
 例:
 ```csharp
 PowerPoolOption options = new PowerPoolOption
 {
-    QueueType = QueueType.LIFO,
+    QueueType = QueueType.Deque,
     StealOneWorkOnly = true,
 };
 ```
 
-- QueueType = LIFO は深さ優先の実行を優先し、D&C の再帰木において一般的に有利です。
+- QueueType = Deque は深さ優先の実行を優先し、D&C の再帰木において一般的に有利です。
 - StealOneWorkOnly = true は再帰的分割に合致する、狭く予測可能なスティーリングを促します。
 
 ## 作業ごとのスケジューリング: WorkPlacementPolicy
@@ -161,7 +161,7 @@ var results = grp.Fetch<long>(removeAfterFetch: false, helpWhileWaiting: true);
 
 ## 実践レシピ
 
-- 再帰が多いタスクには QueueType.LIFO + PreferLocalWorker を使用。
+- 再帰が多いタスクには QueueType.Deque + PreferLocalWorker を使用。
 - 分割でエンキューするのは片側のみ、もう片側はインライン計算にして、エンキュー量を抑える。
 - D&C フローでブロックする待機や取得では常に helpWhileWaiting: true を設定。
 - StealOneWorkOnly = true を使い、ワーカー間で過剰にタスクが移動するのを回避。
@@ -178,5 +178,5 @@ Do:
 
 Don't:
 - 毎レベルで両方の分岐を無差別にエンキューしない。片側インライン + 片側キューを優先。
-- 深い再帰の D&C に QueueType = FIFO を特別な理由なく設定しない。通常は LIFO が良い。
+- 深い再帰の D&C に QueueType = FIFO を特別な理由なく設定しない。通常は Deque が良い。
 - helpWhileWaiting: true を渡し忘れない。渡し忘れると協調的進行の利点を逃します。
