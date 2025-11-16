@@ -31,7 +31,7 @@
 - [イベント](Events)
 - [ランタイム状態](Runtime-Status)
 - [ランタイムタイマー](Running-Timer)
-- [キュータイプ (FIFO | LIFO | カスタム)](Queue-Type)
+- [キュータイプ (FIFO | LIFO | 両端キュー | カスタム)](Queue-Type)
 - [負荷分散](https://en.wikipedia.org/wiki/Work_stealing)
 - [低競合設計](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
 
