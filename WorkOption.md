@@ -72,6 +72,12 @@ bool ShouldStoreResult;
 WorkPlacementPolicy WorkPlacementPolicy;
 ```
 
+**非同期継続をポストする際に、タスクの停止を自動的にチェックするかどうかを示します。**
+
+```csharp
+bool AutoCheckStopOnAsyncTask;
+```
+
 ## 列挙型 (Enum)
 ```csharp
 enum WorkPlacementPolicy { PreferLocalWorker, PreferIdleThenLocal, PreferIdleThenLeastLoaded };
