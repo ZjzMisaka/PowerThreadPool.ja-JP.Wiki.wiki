@@ -10,7 +10,7 @@ powerPool.QueueWorkItem(() =>
 ```
 
 ### 非同期タスク
-PowerThreadPool は `Task` や `Task<TResult>` 型の非同期タスクもネイティブにサポートしており、[QueueWorkItemAsync 関数](PowerPool#queueworkitem) で非同期タスクを登録できます。  
+PowerThreadPool は `Task` や `Task<TResult>` 型の非同期タスクもネイティブにサポートしており、[QueueWorkItemAsync 関数](PowerPool#queueworkitemasync) で非同期タスクを登録できます。  
 ```csharp
 powerPool.QueueWorkItemAsync(async () =>
 {
