@@ -16,7 +16,7 @@
 タスクの結果を取得します。引数として `work id(s)`、`述語関数`、`CancellationToken`、および `取得後に結果をストレージから削除するフラグ` と `待機中のヘルプフラグ` を使用できます。  
 **Cancel(...)**  
 まだ開始されていないタスクをキャンセルします。引数として `work id(s)` を使用できます。  
-**PauseIfRequested()**  
+**PauseIfRequested\[Async\]()**  
 タスクロジック内に一時停止ポイントを挿入します。  
 **StopIfRequested(...)**  
 タスクロジック内に停止ポイントを挿入します。引数として `停止処理前に実行する関数` を使用できます。  
@@ -72,8 +72,8 @@ PowerThreadPool は `CancellationTokenSource` と `ManualResetEvent` の操作�
 
 #### 協調制御
 
-タスクロジック内で `PauseIfRequested()`、`StopIfRequested(...)`、または `CheckIfRequestedStop()`（例えば、ループや時間のかかるロジックのノード内）を挿入して、実行フローを管理できます。`Pause`、`Resume`、または `Stop` 関数を呼び出すと、ロジックが予期した位置で一時停止、再開、または停止します。これらの関数の引数としてタスク ID を使用することで、他のタスクが影響を受けないようにできます。  
-- **PauseIfRequested()**：タスクロジック内でこの関数を呼び出すと、`Pause(...)` が呼び出されたときにタスクがその場で一時停止します。  
+タスクロジック内で `PauseIfRequested\[Async\]()`、`StopIfRequested(...)`、または `CheckIfRequestedStop()`（例えば、ループや時間のかかるロジックのノード内）を挿入して、実行フローを管理できます。`Pause`、`Resume`、または `Stop` 関数を呼び出すと、ロジックが予期した位置で一時停止、再開、または停止します。これらの関数の引数としてタスク ID を使用することで、他のタスクが影響を受けないようにできます。  
+- **PauseIfRequested\[Async\]()**：タスクロジック内でこの関数を呼び出すと、`Pause(...)` が呼び出されたときにタスクがその場で一時停止します。  
 - **StopIfRequested(Func\<bool\> beforeStop = null)**：タスクロジック内でこの関数を呼び出すと、`Stop(...)` が呼び出されたときにタスクがその場で停止します。  
   ロジックを終了するために、この関数は `PowerThreadPool.Exceptions.WorkStopException` をスローします。`WorkStopException` はタスクを停止するためだけに使用されるため、これをキャッチしないでください。PowerThreadPool が自動的に処理します。  
   停止前にいくつかの操作（例えば、非管理リソースの解放）を実行したい場合、または特定の条件下で停止を防ぎたい場合は、引数 `beforeStop` を使用することをお勧めします。  
