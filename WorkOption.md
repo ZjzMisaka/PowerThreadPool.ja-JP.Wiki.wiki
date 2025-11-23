@@ -15,7 +15,7 @@ string Group;
 **タスクが許可されている最大実行時間。この時間を超えるとタスクは終了されます。**
 
 ```csharp
-TimeoutOption Timeout;
+TimeoutOption TimeoutOption;
 ```
 
 **タスクの実行完了時に呼び出されるコールバック関数。**
