@@ -38,8 +38,3 @@ T Steal();
 ```csharp
 T Discard();
 ```
-
-## EnforceDequeOwnership
-`QueueType.Deque` または、各端に所有者スレッドがいるという規約に従う同様のカスタムキューを使用する場合は、`PowerPoolOption.EnforceDequeOwnership` を `true` に設定してください。  
-このプロパティは、PTPがデックの所有権規約（所有者のみがボトムで操作し、他はトップから盗む）を強制するかどうかを示します。  
-カスタムキューの挙動は予測不能であるため、PTP は「`EnforceDequeOwnership` が正しく設定されているか」を自動判定しません。ユーザーがこのオプションを有効にするかどうかを自身で判断する必要があります **（`QueueType.Deque` を選択した場合でも、PTP が自動判定したり代わりに設定したりすることはありません）。**  
