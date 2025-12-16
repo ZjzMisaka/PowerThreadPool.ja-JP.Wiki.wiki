@@ -15,6 +15,14 @@ powerPool.PowerPoolOption = new PowerPoolOption()
 `PowerPoolOption.CustomQueueFactory` を設定した場合、`QueueType` が設定されているかどうかに関わらず、`PowerThreadPool` はカスタムキュータイプのインスタンスを使用して作業項目を管理します。  
 カスタムキュータイプは、`IStealablePriorityCollection<WorkItemBase>` インターフェースを継承する必要があります。このインターフェースには、以下の3つの関数が含まれています。
 
+### Properties
+
+**PTPがデックの所有権規約（所有者のみがボトムで操作し、他はトップから盗む）を強制するかどうかを示します。**  
+各端に所有者スレッドがいるという規約に従う同様のカスタムキューを使用する場合は、コンストラクターの初期化中に `EnforceDequeOwnership` を `true` に設定してください。 
+```csharp
+bool EnforceDequeOwnership { get; }
+```
+
 ### 関数
 
 **指定された優先度を持つ項目をコレクションに設定します。**  
