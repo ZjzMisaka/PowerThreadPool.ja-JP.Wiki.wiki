@@ -24,7 +24,7 @@ TimeoutOption TimeoutOption;
 Action<ExecuteResult<TResult>> Callback;
 ```
 
-**タスクの優先度。優先度の高い（数値が小さいほど優先度が高い）作業から順に実行されます。**
+**タスクの優先度。優先度の高い（数値が大きいほど優先度が高い）作業から順に実行されます。**
 
 ```csharp
 int WorkPriority;
