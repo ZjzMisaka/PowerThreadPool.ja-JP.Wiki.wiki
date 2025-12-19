@@ -13,7 +13,7 @@ powerPool.PowerPoolOption = new PowerPoolOption()
 ## カスタマイズ
 
 `PowerPoolOption.CustomQueueFactory` を設定した場合、`QueueType` が設定されているかどうかに関わらず、`PowerThreadPool` はカスタムキュータイプのインスタンスを使用して作業項目を管理します。  
-カスタムキュータイプは、`IStealablePriorityCollection<WorkItemBase>` インターフェースを継承する必要があります。このインターフェースには、以下の3つの関数が含まれています。
+カスタムキュータイプは、`IStealablePriorityCollection<WorkItemBase>` インターフェースを継承する必要があります。  
 
 ### Properties
 
