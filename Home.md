@@ -97,8 +97,13 @@ WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, *);
 WorkID QueueWorkItemAsync(Func<Task> asyncFunc, out Task task, *);
 WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, *);
 ```
-- アスタリスク (*) はオプションのパラメータを示します。これはWorkOptionまたはデリゲート（`Action<ExecuteResult<object>>` または `Action<ExecuteResult<TResult>>`）のいずれかであり、最初のパラメータがActionかFuncかによって異なります。 
-- 省略記号 (…) の箇所では、最大5つのジェネリック型パラメータを指定できます。 
+
+#### Asterisk`*`
+1. `WorkOption` | `WorkOption<T>`: タスクの動作をカスタマイズするためのオプション。
+2. `Action<ExecuteResult<T>>`: タスクが完了したときに呼び出されるコールバック。
+
+#### ellipses`...`
+1. 最大5つのジェネリック型パラメータを指定できます。
 
 ## 分析
 [テストとパフォーマンス分析](Testing-And-Performance-Analysis) | [機能比較](Feature-Comparison)  
