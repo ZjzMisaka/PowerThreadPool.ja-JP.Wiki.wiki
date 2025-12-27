@@ -98,11 +98,11 @@ WorkID QueueWorkItemAsync(Func<Task> asyncFunc, out Task task, *);
 WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, *);
 ```
 
-#### Asterisk`*`
+#### アスタリスク`*`
 1. `WorkOption` | `WorkOption<T>`: タスクの動作をカスタマイズするためのオプション。
 2. `Action<ExecuteResult<T>>`: タスクが完了したときに呼び出されるコールバック。
 
-#### ellipses`...`
+#### 省略記号`...`
 1. 最大5つのジェネリック型パラメータを指定できます。
 
 ## 分析
