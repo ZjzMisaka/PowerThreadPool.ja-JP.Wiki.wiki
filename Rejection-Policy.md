@@ -9,7 +9,7 @@
 | **AbortPolicy**           | プールは新しい作業を拒否し、`WorkRejectedException`をスローします。                             |
 | **CallerRunsPolicy**      | 呼び出し元のスレッドが同期的に作業を実行します。                                     |
 | **DiscardPolicy**         | 新しい作業は単純に破棄され、失われます。                                         |
-| **DiscardOldestPolicy**   | スレッドキュー内の最も古いタスクを破棄し、新しいタスクのためにスペースを空けます。             |
+| **DiscardQueuedPolicy**   | すでに登録されているタスクを破棄し、新しいタスクのためにスペースを空けます。             |
 
 ---
 
@@ -42,14 +42,14 @@
 - **効果:**  
   タスクは失われ、呼び出し元には**通知されません**。
 
-### 4. DiscardOldestPolicy
+### 4. DiscardQueuedPolicy
 
 - **動作:**  
-  スレッドキュー内の最も古い作業アイテムが削除（破棄）され、新しい作業がその場所に挿入されます。
+  すでに登録されている作業が削除（破棄）され、新しい作業がその場所に挿入されます。
 - **典型的なユースケース:**  
   最新のタスクが古いものより重要な場合、例：UI状態の更新や最新のセンサ値の取得などに有用です。
 - **効果:**  
-  キュー内の最も古いタスクが破棄され、新しいタスクがキューに追加されます。
+  キュー内の最も古いタスクが破棄され、新しいタスクがキューに追加されます。破棄ルールは、優先度ベースのルールなど、キューの実装によって異なります。
 
 ---
 
@@ -60,7 +60,7 @@
 
 - `ThreadQueueLimit`（int型）：  
   拒否ポリシーが発動される前にスレッドごとにキューイングできる最大タスク数。
-- `RejectType`（`AbortPolicy`, `CallerRunsPolicy`, `DiscardPolicy`, `DiscardOldestPolicy`）：  
+- `RejectType`（`AbortPolicy`, `CallerRunsPolicy`, `DiscardPolicy`, `DiscardQueuedPolicy`）：  
   適用する拒否ポリシーを指定します。
 
 **例：**  
@@ -80,12 +80,12 @@ var pool = new PowerPool(options);
 
 ## サマリーテーブル
 
-| ポリシー名             | 例外発生 | サイレント | 呼び出し元で実行 | 最古の破棄 | サブミッションブロック |
+| ポリシー名             | 例外発生 | サイレント | 呼び出し元で実行 | 登録済の破棄 | サブミッションブロック |
 |------------------------|:-------:|:----------:|:----------------:|:----------:|:---------------------:|
 | AbortPolicy            | 〇     | ×         | ×               | ×         | ×                    |
 | CallerRunsPolicy       | ×      | ×         | 〇              | ×         | 〇                   |
 | DiscardPolicy          | ×      | 〇        | ×               | ×         | ×                    |
-| DiscardOldestPolicy    | ×      | ×         | ×               | 〇        | ×                    |
+| DiscardQueuedPolicy    | ×      | ×         | ×               | 〇        | ×                    |
 
 ---
 
@@ -94,7 +94,7 @@ var pool = new PowerPool(options);
 - タスクのサイレント損失を絶対に避ける必要があるクリティカルなワークロードには**AbortPolicy**を使用します。
 - 無制限のキューイングを避け、バックプレッシャーを与えたい場合は**CallerRunsPolicy**を使用します。
 - 重要ではない、または冗長なタスクのみ**DiscardPolicy**を使用します。
-- 最新のタスクが最も重要な場合は**DiscardOldestPolicy**を使用します。
+- 現在のタスクを保持したい場合は**DiscardQueuedPolicy**を使用します。
 
 ---
 
