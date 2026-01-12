@@ -49,7 +49,7 @@
 | Cancel() | 実行されていないすべてのタスクをキャンセルします。 | - |
 | Cancel(WorkID id) | 指定された ID のタスクをキャンセルします (タスクがまだ実行されていない場合)。 | 成功したかどうか |
 | GetGroup() | グループオブジェクトを取得します。 | グループオブジェクト |
-| GetGroupMemberList() | グループのすべてのメンバーを取得します。 | タスク ID リスト |
+| GetGroupMemberSet() | グループのすべてのメンバーを取得します。 | タスク ID リスト |
 | AddWorkToGroup(string groupName, WorkID workID) | タスクをグループに追加します。 | タスクが存在しない場合は false を返します。<br />WorkOption.Group を変更します。 |
 | RemoveWorkFromGroup(string groupName, WorkID workID) | グループからタスクを削除します。 | タスクまたはグループが存在しない、またはタスクがそのグループに属していない場合は false を返します。 |
 | SetGroupRelation(string parentGroup, string childGroup) | グループ関係を設定します。 | - |
