@@ -11,7 +11,7 @@ powerPool.QueueWorkItem(() =>
 このように、設定されたグループを使ってタスクの実行を一括で制御することができます。  
 ```csharp
 powerPool.GetGroup("GroupName").Wait();
-powerPool.Wait(powerPool.GetGroupMemberList("GroupName"));
+powerPool.Wait(powerPool.GetGroupMemberSet("GroupName"));
 ```
 
 ### グループオブジェクト
