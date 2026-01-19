@@ -173,16 +173,16 @@ WorkID QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, 
 WorkID QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, WorkOption option);
 ```
 
-### QueueWorkItemAsync
+### QueueWorkItem
 ```csharp
-WorkID QueueWorkItemAsync(Func<Task> asyncFunc, Action<ExecuteResult<object>> callBack = null);
-WorkID QueueWorkItemAsync(Func<Task> asyncFunc, WorkOption option);
-WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, Action<ExecuteResult<TResult>> callBack = null);
-WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, WorkOption<TResult> option);
-WorkID QueueWorkItemAsync(Func<Task> asyncFunc, out Task task, Action<ExecuteResult<object>> callBack = null);
-WorkID QueueWorkItemAsync(Func<Task> asyncFunc, out Task task, WorkOption option);
-WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, Action<ExecuteResult<TResult>> callBack = null);
-WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, WorkOption<TResult> option);
+WorkID QueueWorkItem(Func<Task> asyncFunc, Action<ExecuteResult<object>> callBack = null);
+WorkID QueueWorkItem(Func<Task> asyncFunc, WorkOption option);
+WorkID QueueWorkItem<TResult>(Func<Task<TResult>> asyncFunc, Action<ExecuteResult<TResult>> callBack = null);
+WorkID QueueWorkItem<TResult>(Func<Task<TResult>> asyncFunc, WorkOption<TResult> option);
+WorkID QueueWorkItem(Func<Task> asyncFunc, out Task task, Action<ExecuteResult<object>> callBack = null);
+WorkID QueueWorkItem(Func<Task> asyncFunc, out Task task, WorkOption option);
+WorkID QueueWorkItem<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, Action<ExecuteResult<TResult>> callBack = null);
+WorkID QueueWorkItem<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, WorkOption<TResult> option);
 ```
 
 ### 制御
@@ -250,17 +250,17 @@ void ResetGroupRelation();
 ### 並列実行
 ```csharp
 Group For(int start, int end, Action<int> body, int step = 1, string groupName = null);
-Group ForAsync(int start, int end, Func<int, Task> body, int step = 1, string groupName = null)
+Group For(int start, int end, Func<int, Task> body, int step = 1, string groupName = null)
 Group For<TSource>(int start, int end, IList<TSource> source, Action<TSource> body, int step = 1, string groupName = null);
-Group ForAsync<TSource>(int start, int end, IList<TSource> source, Func<TSource, Task> body, int step = 1, string groupName = null)
+Group For<TSource>(int start, int end, IList<TSource> source, Func<TSource, Task> body, int step = 1, string groupName = null)
 Group For<TSource>(int start, int end, IList<TSource> source, Action<TSource, int> body, int step = 1, string groupName = null);
-Group ForAsync<TSource>(int start, int end, IList<TSource> source, Func<TSource, int, Task> body, int step = 1, string groupName = null)
+Group For<TSource>(int start, int end, IList<TSource> source, Func<TSource, int, Task> body, int step = 1, string groupName = null)
 Group ForEach<TSource>(IEnumerable<TSource> source, Action<TSource> body, string groupName = null);
-Group ForEachAsync<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null)
+Group ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null)
 Group ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null);
-Group ForEachAsync<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null)
+Group ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null)
 Group Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)
-Group WatchAsync<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)
+Group Watch<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)
 ```
 
 ### その他
