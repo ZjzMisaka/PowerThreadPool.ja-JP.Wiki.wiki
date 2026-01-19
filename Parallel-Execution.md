@@ -5,30 +5,30 @@
 
 ### オーバーロード
 1. `For(int start, int end, Action<int> body, int step = 1, string groupName = null)`  
-    `For(int start, int end, Func<int, Task> body, int step = 1, string groupName = null)`  
+    `ForAsync(int start, int end, Func<int, Task> body, int step = 1, string groupName = null)`  
    `start` から `end` までのループを実行し、各インデックスに対して指定した操作を実行します。  
    ```csharp
    // ループ前に何かをする
    powerPool.For(0, 10, (i) => DoSomething(i)).Wait();
-   powerPool.For(0, 10, async (i) => await DoSomething(i)).Wait();
+   powerPool.ForAsync(0, 10, async (i) => await DoSomething(i)).Wait();
    // ループ後に何かをする
    ```
 2. `For<TSource>(int start, int end, IList<TSource> source, Action<TSource> body, int step = 1, string groupName = null)`  
-    `For<TSource>(int start, int end, IList<TSource> source, Func<TSource, Task> body, int step = 1, string groupName = null)`  
+    `ForAsync<TSource>(int start, int end, IList<TSource> source, Func<TSource, Task> body, int step = 1, string groupName = null)`  
    コレクションに対して `start` から `end` までのループを実行し、各要素に指定した操作を実行します。  
    ```csharp
    // ループ前に何かをする
    powerPool.For(0, 10, list, (item) => DoSomething(item)).Wait();
-   powerPool.For(0, 10, list, async (item) => await DoSomething(item)).Wait();
+   powerPool.ForAsync(0, 10, list, async (item) => await DoSomething(item)).Wait();
    // ループ後に何かをする
    ```
 3. `For<TSource>(int start, int end, IList<TSource> source, Action<TSource, int> body, int step = 1, string groupName = null)`  
-    `For<TSource>(int start, int end, IList<TSource> source, Func<TSource, int, Task> body, int step = 1, string groupName = null)`  
+    `ForAsync<TSource>(int start, int end, IList<TSource> source, Func<TSource, int, Task> body, int step = 1, string groupName = null)`  
    コレクションに対して `start` から `end` までのループを実行し、各要素およびそのインデックスに指定した操作を実行します。  
    ```csharp
    // ループ前に何かをする
    powerPool.For(0, 10, list, (item, i) => DoSomething(item, i)).Wait();
-   powerPool.For(0, 10, list, async(item, i) => await DoSomething(item, i)).Wait();
+   powerPool.ForAsync(0, 10, list, async(item, i) => await DoSomething(item, i)).Wait();
    // ループ後に何かをする
    ```
 
@@ -48,21 +48,21 @@
 
 ### オーバーロード
 1. `ForEach<TSource>(IEnumerable<TSource> source, Action<TSource> body, string groupName = null)`  
-    `ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null)`  
+    `ForEachAsync<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null)`  
    コレクションに対してループを実行し、各要素に指定した操作を実行します。  
    ```csharp
    // ループ前に何かをする
    powerPool.ForEach(list, (item) => DoSomething(item)).Wait();
-   powerPool.ForEach(list, async (item) => await DoSomething(item)).Wait();
+   powerPool.ForEachAsync(list, async (item) => await DoSomething(item)).Wait();
    // ループ後に何かをする
    ```
 2. `ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null)`  
-    `ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null)`  
+    `ForEachAsync<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null)`  
    コレクションに対してループを実行し、各要素およびそのインデックスに指定した操作を実行します。  
    ```csharp
    // ループ前に何かをする
    powerPool.ForEach(list, (item, i) => DoSomething(item, i)).Wait();
-   powerPool.ForEach(list, async (item, i) => await DoSomething(item, i)).Wait();
+   powerPool.ForEachAsync(list, async (item, i) => await DoSomething(item, i)).Wait();
    // ループ後に何かをする
    ```
 
@@ -81,12 +81,12 @@
 
 ### オーバーロード
 1. `Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)`  
-    `Watch<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)`  
+    `WatchAsync<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)`  
    監視可能なコレクションの変化を監視し、指定されたアクションを使用してコレクション内の各要素を処理します。
    ```csharp
    // Watch 前の操作
    powerPool.Watch(collection, (i) => Dosomething(i));
-   powerPool.Watch(collection, async (i) => await Dosomething(i));
+   powerPool.WatchAsync(collection, async (i) => await Dosomething(i));
    // Watch 後の操作
    ```
 
