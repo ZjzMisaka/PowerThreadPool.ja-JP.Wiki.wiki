@@ -1,7 +1,6 @@
 | 名前 | 概要 | 結果 |
 |---|---|---|
-| QueueWorkItem<...>(...) | タスクをキューに追加して実行を待機します。 | タスクID |
-| QueueWorkItemAsync<...>(...) | 非同期タスクをキューに追加して実行を待機します。 | タスクID |
+| QueueWorkItem<...>(...) | 同期/非同期タスクをキューに追加して実行を待機します。 | タスクID |
 | PauseIfRequested() | タスクロジック内でこの関数を呼び出すと、ユーザーが Pause(...) を呼び出した場合に一時停止できます。 | - |
 | StopIfRequested(Func<bool> beforeStop = null) | タスクロジック内でこの関数を呼び出すと、ユーザーが Stop(...) を呼び出した場合に停止できます。<br>ロジックを終了するため、この関数は PowerThreadPool.Exceptions.WorkStopException をスローします。この例外をキャッチしないでください。<br>この方法でロジックを終了したくない場合 (例えば、非管理リソースを終了前に解放する必要がある場合)、CheckIfRequestedStop を使用することをお勧めします。 | - |
 | CheckIfRequestedStop() | タスクロジック内でこの関数を呼び出し、停止要求 (ユーザーが Stop(...) を呼び出した場合) を確認します。<br>true を返した場合、非管理リソースの解放などの事前操作を実行してから安全にロジックを終了できます。 | 停止要求の有無 |
@@ -56,18 +55,18 @@
 | RemoveGroupRelation(string parentGroup, string childGroup = null) | グループ関係を削除します。 | 成功したかどうか |
 | ResetGroupRelation() | グループ関係をリセットします。 | - |
 | For(int start, int end, Action<int> body, int step = 1, string groupName = null) | start から end までの反復処理を並列的に実行します。 | グループオブジェクト |
-| ForAsync(int start, int end, Func<int, Task> body, int step = 1, string groupName = null)
+| For(int start, int end, Func<int, Task> body, int step = 1, string groupName = null)
 start | start から end までの反復処理を並列的に実行します。 | グループオブジェクト |
 | For<TSource>(int start, int end, IList<TSource> source, Action<TSource> body, int step = 1, string groupName = null) | start から end までの反復処理を並列的に実行します。 | グループオブジェクト |
-| ForAsync<TSource>(int start, int end, IList<TSource> source, Func<TSource, Task> body, int step = 1, string groupName = null) | start から end までの反復処理を並列的に実行します。 | グループオブジェクト |
+| For<TSource>(int start, int end, IList<TSource> source, Func<TSource, Task> body, int step = 1, string groupName = null) | start から end までの反復処理を並列的に実行します。 | グループオブジェクト |
 | For<TSource>(int start, int end, IList<TSource> source, Action<TSource, int> body, int step = 1, string groupName = null) | start から end までの反復処理を並列的に実行します。 | グループオブジェクト |
-| ForAsync<TSource>(int start, int end, IList<TSource> source, Func<TSource, int, Task> body, int step = 1, string groupName = null) | start から end までの反復処理を並列的に実行します。 | グループオブジェクト |
+| For<TSource>(int start, int end, IList<TSource> source, Func<TSource, int, Task> body, int step = 1, string groupName = null) | start から end までの反復処理を並列的に実行します。 | グループオブジェクト |
 | ForEach<TSource>(IEnumerable<TSource> source, Action<TSource> body, string groupName = null) | ソースコレクション内の各要素に対して並列的なループを作成し、指定された操作を実行します。 | グループオブジェクト |
-| ForEachAsync<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null) | ソースコレクション内の各要素に対して並列的なループを作成し、指定された操作を実行します。 | グループオブジェクト |
+| ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null) | ソースコレクション内の各要素に対して並列的なループを作成し、指定された操作を実行します。 | グループオブジェクト |
 | ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null) | ソースコレクション内の各要素に対して並列的なループを作成し、指定された操作を実行します。 | グループオブジェクト |
-| ForEachAsync<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null) | ソースコレクション内の各要素に対して並列的なループを作成し、指定された操作を実行します。 | グループオブジェクト |
+| ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null) | ソースコレクション内の各要素に対して並列的なループを作成し、指定された操作を実行します。 | グループオブジェクト |
 | Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null) | 監視可能なコレクションの変化を監視し、指定されたアクションを使用してコレクション内の各要素を処理します。 | グループオブジェクト |
-| WatchAsync<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null) | 監視可能なコレクションの変化を監視し、指定されたアクションを使用してコレクション内の各要素を処理します。 | グループオブジェクト |
+| Watch<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null) | 監視可能なコレクションの変化を監視し、指定されたアクションを使用してコレクション内の各要素を処理します。 | グループオブジェクト |
 | StopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false) | 監視可能なコレクションの変化を監視する作業を停止します。 | - |
 | ForceStopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false) | 監視可能なコレクションの変化を監視する作業を強制停止します。 | - |
 | Start() | スレッド プールの実行を開始します (PowerPoolOption.StartSuspended が true の場合のみ)。 | - |

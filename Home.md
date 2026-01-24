@@ -31,7 +31,7 @@ powerPool.QueueWorkItem(() =>
     // Do something
 });
 // Async
-powerPool.QueueWorkItemAsync(async () =>
+powerPool.QueueWorkItem(async () =>
 {
     // Do something
     // await ...;
@@ -51,7 +51,7 @@ powerPool.QueueWorkItem(() =>
     // Callback of the work
 });
 // Async
-powerPool.QueueWorkItemAsync(async () =>
+powerPool.QueueWorkItem(async () =>
 {
     // Do something
     // await ...;
@@ -74,7 +74,7 @@ powerPool.QueueWorkItem(() =>
     // Some options
 });
 // Async
-powerPool.QueueWorkItemAsync(async () =>
+powerPool.QueueWorkItem(async () =>
 {
     // Do something
     // await ...;
@@ -86,16 +86,20 @@ powerPool.QueueWorkItemAsync(async () =>
 
 ### リファレンス
 ``` csharp
+// Sync
 WorkID QueueWorkItem<T1, ...>(Action<T1, ...> action, T1 param1, ..., *);
 WorkID QueueWorkItem(Action action, *);
 WorkID QueueWorkItem(Action<object[]> action, object[] param, *);
 WorkID QueueWorkItem<T1, ..., TResult>(Func<T1, ..., TResult> function, T1 param1, ..., *);
 WorkID QueueWorkItem<TResult>(Func<TResult> function, *);
 WorkID QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, *);
-WorkID QueueWorkItemAsync(Func<Task> asyncFunc, *);
-WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, *);
-WorkID QueueWorkItemAsync(Func<Task> asyncFunc, out Task task, *);
-WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, *);
+// Async
+WorkID QueueWorkItem<T1, ...>(Func<T1, ..., Task> asyncFunc, T1 param1, ..., _, *);
+WorkID QueueWorkItem(Func<Task> asyncFunc, _, *);
+WorkID QueueWorkItem(Func<object[], Task> asyncFunc, object[] param, _, *);
+WorkID QueueWorkItem<T1, ..., TResult>(Func<T1, ..., Task<TResult>> asyncFunc, T1 param1, ..., _, *);
+WorkID QueueWorkItem<TResult>(Func<Task<TResult>> asyncFunc, _, *);
+WorkID QueueWorkItem<TResult>(Func<object[], Task<TResult>> asyncFunc, object[] param, _, *);
 ```
 
 #### アスタリスク `*`
@@ -104,6 +108,9 @@ WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<Execu
 
 #### 省略記号 `...`
 1. 最大5つのジェネリック型パラメータを指定できます。
+
+#### アンダースコア `_`
+1. `asyncFunc`の非同期実行を表す`Task`を返す`out`パラメーター（`Task` | `Task<ExecuteResult<TResult>>`）。
 
 ## 分析
 [テストとパフォーマンス分析](Testing-And-Performance-Analysis) | [機能比較](Feature-Comparison)  

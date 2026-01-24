@@ -1,7 +1,7 @@
 PowerThreadPool は、同期タスクと非同期タスクの両方をネイティブにサポートしており、同期・非同期タスクをシームレスに混在させることができます。同期・非同期タスクのライフサイクルや結果取得方法も一貫した制御方式を提供します。
 
 ### 同期タスク
-PowerThreadPool では、[QueueWorkItem 関数](PowerPool#queueworkitem) を使って、パラメータなし/ありの Action や Func、ジェネリックパラメータや戻り値にも対応した様々な方法で同期タスクを登録できます。  
+PowerThreadPool では、[QueueWorkItem 関数](PowerPool#queueworkitemasync%20(同期タスク)) を使って、パラメータなし/ありの Action や Func、ジェネリックパラメータや戻り値にも対応した様々な方法で同期タスクを登録できます。  
 ```csharp
 powerPool.QueueWorkItem(() =>
 {
@@ -10,9 +10,9 @@ powerPool.QueueWorkItem(() =>
 ```
 
 ### 非同期タスク
-PowerThreadPool は `Task` や `Task<TResult>` 型の非同期タスクもネイティブにサポートしており、[QueueWorkItemAsync 関数](PowerPool#queueworkitemasync) で非同期タスクを登録できます。  
+PowerThreadPool は `Task` や `Task<TResult>` 型の非同期タスクもネイティブにサポートしており、[QueueWorkItem 関数](PowerPool#queueworkitemasync%20(非同期タスク)) で非同期タスクを登録できます。  
 ```csharp
-powerPool.QueueWorkItemAsync(async () =>
+powerPool.QueueWorkItem(async () =>
 {
     await Task.Delay(1000);
 });
@@ -25,6 +25,6 @@ PowerThreadPool は、非同期タスクも同期タスクと同様にスケジ�
 PowerThreadPool では、同期タスクと非同期タスクを混在させて一元管理できます。例：  
 ```csharp
 powerPool.QueueWorkItem(() => {/* 同期タスク */});
-powerPool.QueueWorkItemAsync(async () => {/* 非同期タスク */});
+powerPool.QueueWorkItem(async () => {/* 非同期タスク */});
 ```
 すべてのタスクは、一貫したインターフェイスで一時停止、再開、キャンセル、グループ化、結果収集などの操作が可能です。
