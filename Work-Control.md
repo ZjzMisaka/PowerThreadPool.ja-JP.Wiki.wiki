@@ -72,7 +72,8 @@ PowerThreadPool は `CancellationTokenSource` と `ManualResetEvent` の操作�
 
 #### 協調制御
 
-タスクロジック内で `PauseIfRequested\[Async\]()`、`StopIfRequested(...)`、または `CheckIfRequestedStop()`（例えば、ループや時間のかかるロジックのノード内）を挿入して、実行フローを管理できます。`Pause`、`Resume`、または `Stop` 関数を呼び出すと、ロジックが予期した位置で一時停止、再開、または停止します。これらの関数の引数としてタスク ID を使用することで、他のタスクが影響を受けないようにできます。  
+タスクロジック内で `PauseIfRequested[Async]()`、`StopIfRequested(...)`、または `CheckIfRequestedStop()`（例えば、ループや時間のかかるロジックのノード内）を挿入して、実行フローを管理できます。`Pause`、`Resume`、または `Stop` 関数を呼び出すと、ロジックが予期した位置で一時停止、再開、または停止します。これらの関数の引数としてタスク ID を使用することで、他のタスクが影響を受けないようにできます。  
+これらの文をロジックに挿入しなければ、チェックや制御による性能オーバーヘッドは当然発生しません。これは協調的制御のもう一つの利点であり、必要としないユーザーにとっては、この機能は存在していないのと同じです。  
 - **PauseIfRequested\[Async\]()**：タスクロジック内でこの関数を呼び出すと、`Pause(...)` が呼び出されたときにタスクがその場で一時停止します。  
 - **StopIfRequested(Func\<bool\> beforeStop = null)**：タスクロジック内でこの関数を呼び出すと、`Stop(...)` が呼び出されたときにタスクがその場で停止します。  
   ロジックを終了するために、この関数は `PowerThreadPool.Exceptions.WorkStopException` をスローします。`WorkStopException` はタスクを停止するためだけに使用されるため、これをキャッチしないでください。PowerThreadPool が自動的に処理します。  
