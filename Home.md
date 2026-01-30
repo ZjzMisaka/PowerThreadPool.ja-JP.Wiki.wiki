@@ -1,15 +1,20 @@
 # [PowerThreadPool](https://github.com/ZjzMisaka/PowerThreadPool)
 ![icon](https://github.com/ZjzMisaka/PowerThreadPool/assets/16731853/ee9956be-53b3-404f-aaf6-88c28bd833b3)
 
-![Nuget](https://img.shields.io/nuget/v/PowerThreadPool?style=for-the-badge)
-![Nuget](https://img.shields.io/nuget/dt/PowerThreadPool?style=for-the-badge)
-![GitHub release (with filter)](https://img.shields.io/github/v/release/ZjzMisaka/PowerThreadPool?style=for-the-badge)
-![GitHub Repo stars](https://img.shields.io/github/stars/ZjzMisaka/PowerThreadPool?style=for-the-badge)
-![GitHub Workflow Status (with event)](https://img.shields.io/github/actions/workflow/status/ZjzMisaka/PowerThreadPool/test.yml?style=for-the-badge)
-[![Codecov](https://img.shields.io/codecov/c/github/ZjzMisaka/PowerThreadPool?style=for-the-badge)](https://app.codecov.io/gh/ZjzMisaka/PowerThreadPool)
-[![CodeFactor](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool/badge?style=for-the-badge)](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool)
+[![.NET Foundation Seed Project](https://img.shields.io/badge/.NET_Foundation-Seed_Project-512bd4?style=flat-square)](https://github.com/dotnet-foundation/projects/blob/main/readme.md#project-levels)
+
+![Nuget](https://img.shields.io/nuget/v/PowerThreadPool?style=flat-square)
+![Nuget](https://img.shields.io/nuget/dt/PowerThreadPool?style=flat-square)
+![GitHub release (with filter)](https://img.shields.io/github/v/release/ZjzMisaka/PowerThreadPool?style=flat-square)
+![GitHub Repo stars](https://img.shields.io/github/stars/ZjzMisaka/PowerThreadPool?style=flat-square)
+![GitHub Workflow Status (with event)](https://img.shields.io/github/actions/workflow/status/ZjzMisaka/PowerThreadPool/test.yml?style=flat-square)
+[![Codecov](https://img.shields.io/codecov/c/github/ZjzMisaka/PowerThreadPool?style=flat-square)](https://app.codecov.io/gh/ZjzMisaka/PowerThreadPool)
+[![CodeFactor](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool/badge?style=flat-square)](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool)
 
 同期および非同期のワークロードを容易に管理できる、包括的で効率的、かつ低競合のスレッドプールです。細かな作業制御、柔軟な並行性、そして堅牢なエラー処理を提供します。  
+
+## ステータス
+このプロジェクトは現在、.NET Foundation 内のシードプロジェクトです。つまり、コミュニティとエコシステムを成長させるために、ファンデーションによってサポートされる「将来的な」プロジェクトです。
 
 ## パッケージ作成
 ```ps1
