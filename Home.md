@@ -14,12 +14,13 @@
 同期および非同期のワークロードを容易に管理できる、包括的で効率的、かつ低競合のスレッドプールです。細かな作業制御、柔軟な並行性、そして堅牢なエラー処理を提供します。  
 
 ## ステータス
-このプロジェクトは現在、.NET Foundation 内のシードプロジェクトです。つまり、コミュニティとエコシステムを成長させるために、ファンデーションによってサポートされる「将来的な」プロジェクトです。
+このプロジェクトは現在、.NET Foundation 内のシードプロジェクトです。つまり、コミュニティとエコシステムを成長させるために、ファンデーション所属「将来的な」プロジェクトです。
 
-## パッケージ作成
-```ps1
-powershell -File build.ps1 -Version {Version}
-```
+## なぜPTP
+1. タスクのライフサイクル全体にわたる、豊富で極めてきめ細かい制御プリミティブを提供します。
+2. ネイティブな非同期サポートを提供します。PTPは、単に Task.Run をラップするのではなく、非同期セマンティクスや本質的な特性を損なうことなく、非同期タスクのすべての継続（continuations）を直接管理します。
+3. 統一されたインターフェースを通じて、非同期タスクに同期タスクと全く同じ制御機能を付与し、同期および非同期ワークロードの、透過的かつシームレスなインターリーブ（混在実行）を実現しています。
+4. CAS、ワークスティーリング、ヒューリスティックな状態アルゴリズムなどの最適化手法を採用しています。これにより、高度な機能を実現しながらもネイティブスレッドプールに近いパフォーマンスを維持し、二次的なカプセル化によるオーバーヘッドを最小限に抑えています。
 
 ## インストール
 プロジェクトでPowerThreadPoolを使用したい場合は、[Nugetから直接インストール](https://www.nuget.org/packages/PowerThreadPool/)できます。  
@@ -107,16 +108,17 @@ WorkID QueueWorkItem<TResult>(Func<Task<TResult>> asyncFunc, _, *);
 WorkID QueueWorkItem<TResult>(Func<object[], Task<TResult>> asyncFunc, object[] param, _, *);
 ```
 
-#### アスタリスク `*`
-1. `WorkOption` | `WorkOption<T>`: タスクの動作をカスタマイズするためのオプション。
-2. `Action<ExecuteResult<T>>`: タスクが完了したときに呼び出されるコールバック。
+|ワイルドカード | 説明 |
+|----|----|
+|*|`WorkOption` \| `WorkOption<T>`: タスクの動作をカスタマイズするためのオプション。<br>`Action<ExecuteResult<T>>`: タスクが完了したときに呼び出されるコールバック。|
+|...|最大5つのジェネリック型パラメータを指定できます。|
+|_|`asyncFunc`の非同期実行を表す`Task`を返す`out`パラメーター（`Task` \| `Task<ExecuteResult<TResult>>`）。|
 
-#### 省略記号 `...`
-1. 最大5つのジェネリック型パラメータを指定できます。
+## パッケージ作成
+```ps1
+powershell -File build.ps1 -Version {Version}
+```
 
-#### アンダースコア `_`
-1. `asyncFunc`の非同期実行を表す`Task`を返す`out`パラメーター（`Task` | `Task<ExecuteResult<TResult>>`）。
-
-## 分析
-[テストとパフォーマンス分析](Testing-And-Performance-Analysis) | [機能比較](Feature-Comparison)  
+## その他
+[テストとパフォーマンス分析](Testing-And-Performance-Analysis) | [機能比較](Feature-Comparison) | [ナレッジベース](https://github.com/ZjzMisaka/PowerThreadPool/issues?q=is%3Aissue%20label%3A%22knowledge%20base%22)  
 **貢献**: [成長中のコミュニティに参加](https://github.com/ZjzMisaka/PowerThreadPool/discussions/258)  
