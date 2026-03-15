@@ -32,8 +32,9 @@
 - [ランタイム状態](Runtime-Status)
 - [ランタイムタイマー](Running-Timer)
 - [キュータイプ (FIFO | LIFO | 両端キュー | カスタム)](Queue-Type)
-- [負荷分散](https://en.wikipedia.org/wiki/Work_stealing)
-- [低競合設計](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
+- [インテリアデザイン: 状態機械](State-Machine)
+- [インテリアデザイン: 負荷分散](https://en.wikipedia.org/wiki/Work_stealing)
+- [インテリアデザイン: 低競合設計](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
 
 ### [API概要](API-Summary)
 **コア**
