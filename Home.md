@@ -17,7 +17,7 @@
 このプロジェクトは現在、.NET Foundation 内のシードプロジェクトです。つまり、コミュニティとエコシステムを成長させるために、ファンデーション所属「将来的な」プロジェクトです。
 
 ## アーキテクチャ
-<img alt="image" src="https://github.com/user-attachments/assets/ba16bf7e-a26c-43fb-a287-7b17a916fef8" />
+<img alt="image" src="https://github.com/user-attachments/assets/7bc82a85-b16a-4f8a-84cf-d13249c69586" />
 
 ## なぜPTP
 1. タスクのライフサイクル全体にわたる、豊富で極めてきめ細かい制御プリミティブを提供します。
