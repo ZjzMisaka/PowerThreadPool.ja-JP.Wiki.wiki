@@ -17,7 +17,7 @@
 このプロジェクトは現在、.NET Foundation 内のシードプロジェクトです。つまり、コミュニティとエコシステムを成長させるために、ファンデーション所属「将来的な」プロジェクトです。
 
 ## アーキテクチャ
-<a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/Architecture"><img alt="image" src="https://github.com/user-attachments/assets/7bc82a85-b16a-4f8a-84cf-d13249c69586" /></a>
+<a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/Architecture" title="Architecture PlantUML Code"><img alt="image" src="https://github.com/user-attachments/assets/7bc82a85-b16a-4f8a-84cf-d13249c69586" /></a>
 
 ## なぜPTP
 1. タスクのライフサイクル全体にわたる、豊富で極めてきめ細かい制御プリミティブを提供します。
