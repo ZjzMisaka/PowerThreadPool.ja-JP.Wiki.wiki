@@ -50,7 +50,7 @@ PTP の状態機械は基本的に（実際にはすべて）最終状態のみ�
 |----|----|----|----|
 |新しいタスクがキューに投入されたとき|Running (CAS)|CAS は直前の状態判定に使用される。失敗しても影響なし。CAS 前が Idle なら初期化し、それ以外なら単にエンキューまたは DAC Inbox へ投入する。||
 |スレッドを自然に破棄する必要があるとき|ToBeDisposed (CAS)|CanGetWork の状態を復元してスキップ|CanGetWork=Disabled|
-|スレッド数上限超過によりスレッドを破棄する必要があるとき|ToBeDisposed||CanDeleteRedundantWorker=NotAllowed&&CanGetWork=Disabled|
+|スレッド数上限超過によりスレッドを破棄する必要があるとき|ToBeDisposed||CanDeleteRedundantWorker=NotAllowed<br>&<br>CanGetWork=Disabled|
 |実際に Idle 状態へ遷移したとき|Idle||CanGetWork=ToBeDisabled|
 |補助実行用の一時 Worker を作成したとき|Running|||
 |補助実行用の一時 Worker を終了したとき|Idle|||
