@@ -26,7 +26,7 @@ PowerThreadPool は、非同期タスクも同期タスクと同様にスケジ�
 非同期タスクのすべての機能は同期タスクと完全に同一です。PowerThreadPool の非同期タスク一元管理は、非同期本来の特性を損なわず、スケジューリングやライフサイクルをスレッドプールで統一的に管理し、「統一されたエントリ・制御」を実現します。ただし、この一元管理下でも非同期タスクの「スレッド非依存性」は保たれており、同期的にブロック実行されたり、スレッドプールのスレッドに強制的に割り当てられることはありません。  
 
 <a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/Async-Swimlane-Diagram" title="Async Swimlane Diagram">
-<img alt="image" src="https://github.com/user-attachments/assets/6962867f-3f46-4160-a0d9-2388407fe2c6" />
+<img src="https://github.com/user-attachments/assets/f1ee50e1-555c-49f1-bb82-f57deaaeba13" />
 </a>
 
 ### 混合実行
