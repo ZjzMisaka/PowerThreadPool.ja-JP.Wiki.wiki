@@ -1,5 +1,9 @@
 PowerThreadPool は、同期タスクと非同期タスクの両方をネイティブにサポートしており、同期・非同期タスクをシームレスに混在させることができます。同期・非同期タスクのライフサイクルや結果取得方法も一貫した制御方式を提供します。
 
+<a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/PTP-Managed-Zone" title="PTP Managed Zone">
+<img alt="image" src="https://github.com/user-attachments/assets/f4d9cf19-7a38-41bc-85ad-f92438943b41" />
+</a>
+
 ### 同期タスク
 PowerThreadPool では、[QueueWorkItem 関数](PowerPool#queueworkitem-同期タスク) を使って、パラメータなし/ありの Action や Func、ジェネリックパラメータや戻り値にも対応した様々な方法で同期タスクを登録できます。  
 ```csharp
@@ -20,6 +24,10 @@ powerPool.QueueWorkItem(async () =>
 PowerThreadPool は、非同期タスクも同期タスクと同様にスケジューリング、待機、グループ化、結果収集、キャンセル、一時停止、再開、例外処理など、スレッドプールの統一管理体系に組み込むことができます。これにより、.NET のマルチスレッドや非同期シナリオの複雑性を大幅に簡素化し、開発者は非同期の細部を気にせずビジネスロジックに集中できます。  
 
 非同期タスクのすべての機能は同期タスクと完全に同一です。PowerThreadPool の非同期タスク一元管理は、非同期本来の特性を損なわず、スケジューリングやライフサイクルをスレッドプールで統一的に管理し、「統一されたエントリ・制御」を実現します。ただし、この一元管理下でも非同期タスクの「スレッド非依存性」は保たれており、同期的にブロック実行されたり、スレッドプールのスレッドに強制的に割り当てられることはありません。  
+
+<a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/Async-Swimlane-Diagram" title="Async Swimlane Diagram">
+<img alt="image" src="https://github.com/user-attachments/assets/6962867f-3f46-4160-a0d9-2388407fe2c6" />
+</a>
 
 ### 混合実行
 PowerThreadPool では、同期タスクと非同期タスクを混在させて一元管理できます。例：  
