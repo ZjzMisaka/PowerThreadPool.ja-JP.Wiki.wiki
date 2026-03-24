@@ -1,7 +1,7 @@
 PowerThreadPool は、同期タスクと非同期タスクの両方をネイティブにサポートしており、同期・非同期タスクをシームレスに混在させることができます。同期・非同期タスクのライフサイクルや結果取得方法も一貫した制御方式を提供します。
 
-<a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/PTP-Managed-Zone" title="PTP Managed Zone">
-<img alt="image" src="https://github.com/user-attachments/assets/f4d9cf19-7a38-41bc-85ad-f92438943b41" />
+<a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/Sync-Async-PlantUML" title="Sync Async PlantUML">
+<img alt="image" src="https://github.com/user-attachments/assets/149e4312-766b-45cd-98bf-96982f46f812" />
 </a>
 
 ### 同期タスク
@@ -21,6 +21,11 @@ powerPool.QueueWorkItem(async () =>
     await Task.Delay(1000);
 });
 ```
+
+<a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/PTP-Managed-Zone" title="PTP Managed Zone">
+<img alt="image" src="https://github.com/user-attachments/assets/f4d9cf19-7a38-41bc-85ad-f92438943b41" />
+</a>
+
 PowerThreadPool は、非同期タスクも同期タスクと同様にスケジューリング、待機、グループ化、結果収集、キャンセル、一時停止、再開、例外処理など、スレッドプールの統一管理体系に組み込むことができます。これにより、.NET のマルチスレッドや非同期シナリオの複雑性を大幅に簡素化し、開発者は非同期の細部を気にせずビジネスロジックに集中できます。  
 
 非同期タスクのすべての機能は同期タスクと完全に同一です。PowerThreadPool の非同期タスク一元管理は、非同期本来の特性を損なわず、スケジューリングやライフサイクルをスレッドプールで統一的に管理し、「統一されたエントリ・制御」を実現します。ただし、この一元管理下でも非同期タスクの「スレッド非依存性」は保たれており、同期的にブロック実行されたり、スレッドプールのスレッドに強制的に割り当てられることはありません。  
