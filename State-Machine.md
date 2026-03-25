@@ -54,7 +54,7 @@ PTP の状態機械は基本的に（実際にはすべて）最終状態のみ�
 |実際に Idle 状態へ遷移したとき|Idle||CanGetWork=ToBeDisabled|
 |補助実行用の一時 Worker を作成したとき|Running|||
 |補助実行用の一時 Worker を終了したとき|Idle|||
-|強制停止を開始したとき|ToBeDisposed (CAS)|||
+|強制停止を開始したとき|ToBeDisposed|||
 
 ### CanDispose
 
