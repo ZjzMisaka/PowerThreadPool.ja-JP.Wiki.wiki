@@ -1,7 +1,7 @@
 PowerThreadPool は、同期タスクと非同期タスクの両方をネイティブにサポートしており、同期・非同期タスクをシームレスに混在させることができます。同期・非同期タスクのライフサイクルや結果取得方法も一貫した制御方式を提供します。
 
 <a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/Sync-Async-PlantUML" title="Sync Async PlantUML">
-<img alt="image" src="https://github.com/user-attachments/assets/149e4312-766b-45cd-98bf-96982f46f812" />
+<img alt="image" src="https://github.com/user-attachments/assets/37266939-7d9b-4378-8331-c34763ea18a6" />
 </a>
 
 ### 同期タスク
