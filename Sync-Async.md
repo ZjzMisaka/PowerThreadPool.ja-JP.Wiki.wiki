@@ -30,6 +30,11 @@ PowerThreadPool は、非同期タスクも同期タスクと同様にスケジ�
 
 非同期タスクのすべての機能は同期タスクと完全に同一です。PowerThreadPool の非同期タスク一元管理は、非同期本来の特性を損なわず、スケジューリングやライフサイクルをスレッドプールで統一的に管理し、「統一されたエントリ・制御」を実現します。ただし、この一元管理下でも非同期タスクの「スレッド非依存性」は保たれており、同期的にブロック実行されたり、スレッドプールのスレッドに強制的に割り当てられることはありません。  
 
+`ConfigureAwait(false)` を使用していないサードパーティ製ライブラリについては: たとえそのコードロジックを変更できなくても、PTP は既定で継続（continuation）間に中断チェックを挿入するため、実行が `await` に到達した時点で依然として `Stop(...)` に応答します。  
+`ConfigureAwait(false)` を使用しているサードパーティ製ライブラリについては:
+- 制御が必要な場合: `CancellationToken` を受け取るオーバーロードを使用し、そのトークンをサードパーティ製ライブラリに渡すことができます。プール全体に対する `Stop` を呼び出す場合や、現在の Work の ID を引数として `Stop` 関数を呼び出す場合、その通知は正しくこの `CancellationToken` に伝達されます。  
+- 制御が不要な場合: そのまま放置してかまいません。PTP はその継続を直接管理しておらず、サードパーティ製ライブラリ側も PTP の高度な機能に依存していないため、管理する必要はありません。
+
 <a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/Async-Swimlane-Diagram" title="Async Swimlane Diagram">
 <img src="https://github.com/user-attachments/assets/f1ee50e1-555c-49f1-bb82-f57deaaeba13" />
 </a>
