@@ -98,19 +98,19 @@ powerPool.QueueWorkItem(async () =>
 ### リファレンス
 ``` csharp
 // Sync
-WorkID QueueWorkItem<T1, ...>(Action<T1, ...> action, T1 param1, ..., *);
-WorkID QueueWorkItem(Action action, *);
-WorkID QueueWorkItem(Action<object[]> action, object[] param, *);
-WorkID QueueWorkItem<T1, ..., TResult>(Func<T1, ..., TResult> function, T1 param1, ..., *);
-WorkID QueueWorkItem<TResult>(Func<TResult> function, *);
-WorkID QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, *);
+WorkID QueueWorkItem<T1, ...>(Action<T1, ..., ?> action, T1 param1, ..., *);
+WorkID QueueWorkItem(Action<?> action, *);
+WorkID QueueWorkItem(Action<object[], ?> action, object[] param, *);
+WorkID QueueWorkItem<T1, ..., TResult>(Func<T1, ..., ?, TResult> function, T1 param1, ..., *);
+WorkID QueueWorkItem<TResult>(Func<?, TResult> function, *);
+WorkID QueueWorkItem<TResult>(Func<object[], ?, TResult> function, object[] param, *);
 // Async
-WorkID QueueWorkItem<T1, ...>(Func<T1, ..., Task> asyncFunc, T1 param1, ..., _, *);
-WorkID QueueWorkItem(Func<Task> asyncFunc, _, *);
-WorkID QueueWorkItem(Func<object[], Task> asyncFunc, object[] param, _, *);
-WorkID QueueWorkItem<T1, ..., TResult>(Func<T1, ..., Task<TResult>> asyncFunc, T1 param1, ..., _, *);
-WorkID QueueWorkItem<TResult>(Func<Task<TResult>> asyncFunc, _, *);
-WorkID QueueWorkItem<TResult>(Func<object[], Task<TResult>> asyncFunc, object[] param, _, *);
+WorkID QueueWorkItem<T1, ...>(Func<T1, ..., ?, Task> asyncFunc, T1 param1, ..., _, *);
+WorkID QueueWorkItem(Func<?, Task> asyncFunc, _, *);
+WorkID QueueWorkItem(Func<object[], ?, Task> asyncFunc, object[] param, _, *);
+WorkID QueueWorkItem<T1, ..., TResult>(Func<T1, ..., ?, Task<TResult>> asyncFunc, T1 param1, ..., _, *);
+WorkID QueueWorkItem<TResult>(Func<?, Task<TResult>> asyncFunc, _, *);
+WorkID QueueWorkItem<TResult>(Func<object[], ?, Task<TResult>> asyncFunc, object[] param, _, *);
 ```
 
 |ワイルドカード | 説明 |
@@ -118,6 +118,7 @@ WorkID QueueWorkItem<TResult>(Func<object[], Task<TResult>> asyncFunc, object[] 
 |*|`WorkOption` \| `WorkOption<T>`: タスクの動作をカスタマイズするためのオプション。<br>`Action<ExecuteResult<T>>`: タスクが完了したときに呼び出されるコールバック。|
 |...|最大5つのジェネリック型パラメータを指定できます。|
 |_|`asyncFunc`の非同期実行を表す`Task`を返す`out`パラメーター（`Task` \| `Task<ExecuteResult<TResult>>`）。|
+|?|`CancellationToken`。`Stop(...)` 関数が呼び出されると、その通知は正しくこの `CancellationToken` に伝達されます。|
 
 ## パッケージ作成
 ```ps1
