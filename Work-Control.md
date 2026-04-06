@@ -82,7 +82,7 @@ PowerThreadPool は `CancellationTokenSource` と `ManualResetEvent` の操作�
 - **CheckIfRequestedStop()**：タスクロジック内でこの関数を呼び出して、`Stop(...)` が呼び出されたかどうかを確認します。  
   `true` を返す場合、いくつかの前処理操作（例えば、非管理リソースの解放）を実行した後、安全にロジックを終了できます。状況に応じて、停止要求を無視することも選択できます。  
   この方法でタスクを停止すると、`WorkStopped` イベントはトリガーされず、タスクが正常に完了したと見なされます。  
-- **CancellationToken**：`CancellationToken` を返すオーバーロードを使用することで、自分のロジックで利用したり、その `CancellationToken` をサードパーティのコードに渡したりできます。  
+- **CancellationToken**：`CancellationToken` を受け取るオーバーロードを使用することで、自分のロジックで利用したり、その `CancellationToken` をサードパーティのコードに渡したりできます。  
   プール全体に対する `Stop` を呼び出した場合、または現在の Work の ID を引数として `Stop` 関数を呼び出した場合、その通知は正しくこの `CancellationToken` に伝播されます。
 
 ```csharp
