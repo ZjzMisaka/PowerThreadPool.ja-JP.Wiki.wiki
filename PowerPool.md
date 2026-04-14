@@ -141,6 +141,16 @@ event EventHandler<ErrorOccurredEventArgs> ErrorOccurred;
 
 **[API Summary](API-Summary) をご覧ください。**
 
+QueueWorkItem には非常に多くのオーバーロードがありますが、これは .NET で慣用的に行われているやり方です。  
+API の強い型付けを維持したい一方で、ソースジェネレーターは導入したくなかったため、  
+利便性を優先してコード量（スペース）を犠牲にしています。  
+次を考慮すると:  
+- [Tuple](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Tuple.cs)
+- [Action](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Action.cs)
+- [Function](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Function.cs)
+
+も同様の力技のオーバーロード方式を採用しており、これはやむを得ないことだと考えています。  
+
 ### QueueWorkItem (同期タスク)
 ```csharp
 WorkID QueueWorkItem<T1>(Action<T1> action, T1 param1, Action<ExecuteResultBase> callBack = null);
