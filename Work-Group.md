@@ -23,6 +23,16 @@ powerPool.Wait(powerPool.GetGroupMemberSet("GroupName"));
 ```csharp
 string Name;
 ```
+[読み取り専用]  
+**このインスタンスによって識別されるグループの現在のメンバーであるWorkIDの集合を取得します。**
+```csharp
+ConcurrentSet<WorkID> MemberSet;
+```
+[読み取り専用]  
+**メンバーの総数を取得します。**
+```csharp
+int MemberCount;
+```
 
 ### グループ制御
 グループオブジェクトには、[スレッドプールとタスク制御](Work-Control) に似た以下のグループ制御機能があります。
