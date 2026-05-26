@@ -99,6 +99,7 @@ PTP の状態機械は基本的に（実際にはすべて）最終状態のみ�
 |ワークスティールが行われ、タスク窃取に成功したとき|Allowed|||
 |Worker と現在保持している Work の関係を凍結する必要があるとき（強制停止またはキャンセル時）|NotAllowed (CAS)|状態が変化するまでスピンする。強制停止とキャンセルはいずれもノンブロッキング操作であり、凍結は必ず即時に完了するため、スピンは必ず短時間で終わる||
 |Worker と現在保持している Work の関係を解凍する必要があるとき|Allowed|||
+|Worker 数が上限を超え、破棄対象として試行されたとき|Disabled (CAS)|そのままスキップ|CanDeleteRedundantWorker=NotAllowed&&CanGetWork=Disabled|
 
 ### WorkHeldState
 
