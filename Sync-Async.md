@@ -43,6 +43,49 @@ PTP を使うことで、タスク全体が優先度管理を受け、正しく�
 - 「開始時だけ優先度を守る」パターン: 最も一般的なラップ方法で、優先度は非同期タスクの開始順序だけを決め、継続実行の順序には影響しません。  
 - 「高優先度のタスクがすべて終わるまで、低優先度のタスクは一切実行しない」パターン: 高優先度タスクが非同期 I/O 中であっても、かつスレッドに空きがあるにもかかわらず、低優先度タスクを挿み込めません。これにより、リソースの大きな無駄と、`async` による本来の並行性の価値が損なわれます。  
 
+ベンチマークを見てみましょう:優先度スケジューリングをサポートする一般的でシンプルなスレッドプールのインスタンスをいくつか構築し、PTPと比較しました。異なる優先度のタスクを投入し、総実行時間と高優先度タスクの総実行時間を観察しました。  
+その結果、総実行時間は同等であるものの、PTPの高優先度タスクの総実行時間は他の実装のおよそ2分の1から3分の1程度に留まることが分かります。  
+
+**BenchmarkTotalExecutionTimeOfAllPriorityWork**  
+First enqueue 50 low priority tasks, then use a loop to enqueue 200 low, medium, and high priority tasks, and compute the total completion time of these 600 tasks.  
+```
+
+BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.32995) (Hyper-V)
+Unknown processor
+.NET SDK 10.0.302
+  [Host]     : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-VBUYPT : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+
+InvocationCount=1  UnrollFactor=1  
+
+```
+| Method                                    | Mean     | Error   | StdDev  | Ratio | Allocated | Alloc Ratio |
+|------------------------------------------ |---------:|--------:|--------:|------:|----------:|------------:|
+| TestPriorityNotPropagatedThreadStaticSeed | 980.9 ms | 0.42 ms | 0.35 ms |  1.00 |    1.7 MB |        0.52 |
+| TestPriorityPropagatedViaPerPriorityLane  | 981.4 ms | 0.95 ms | 0.84 ms |  1.00 |   1.77 MB |        0.54 |
+| TestPriorityPropagatedViaSyncContext      | 980.9 ms | 0.57 ms | 0.48 ms |  1.00 |    1.5 MB |        0.46 |
+| TestPowerThreadPool                       | 982.9 ms | 1.55 ms | 1.37 ms |  1.00 |   3.28 MB |        1.00 |
+
+**BenchmarkTotalExecutionTimeOfHighPriorityWork**  
+First enqueue 50 low priority tasks, then use a loop to enqueue 200 low, medium, and high priority tasks, and compute the total completion time of the 200 high priority tasks.  
+```
+
+BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.32995) (Hyper-V)
+Unknown processor
+.NET SDK 10.0.302
+  [Host]     : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-VBUYPT : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+
+InvocationCount=1  UnrollFactor=1  
+
+```
+| Method                                    | Mean     | Error    | StdDev    | Ratio | RatioSD | Allocated | Alloc Ratio |
+|------------------------------------------ |---------:|---------:|----------:|------:|--------:|----------:|------------:|
+| TestPriorityNotPropagatedThreadStaticSeed | 969.3 ms | 18.64 ms |  26.13 ms |  2.94 |    0.08 |   1.68 MB |        0.88 |
+| TestPriorityPropagatedViaPerPriorityLane  | 672.2 ms | 51.09 ms | 150.65 ms |  2.04 |    0.45 |   1.32 MB |        0.69 |
+| TestPriorityPropagatedViaSyncContext      | 722.5 ms | 44.80 ms | 132.10 ms |  2.19 |    0.40 |   1.72 MB |        0.90 |
+| TestPowerThreadPool                       | 330.2 ms |  1.24 ms |   1.04 ms |  1.00 |    0.00 |   1.91 MB |        1.00 |
+
 **例 2. 制御プリミティブ:**  
 `PauseIfRequested` や `StopIfRequested` のような、現在の `Worker` コンテキストを必要とする制御 API は、通常 PTP の Worker 上から呼び出されることが前提になっています。  
 たとえば `PauseIfRequested` は、現在の `Worker` を取得できない場合、`InvalidOperationException` をスローします。  
