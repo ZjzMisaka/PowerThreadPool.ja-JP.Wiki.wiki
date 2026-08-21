@@ -14,20 +14,21 @@ PowerThreadPoolは[綿密なテスト](https://app.codecov.io/gh/ZjzMisaka/Power
 ### BenchmarkSyncWork
 1,000個のタスクを実行し、それぞれのタスクで100,000回平方根計算を行う  
 ```
-BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
-Unknown processor
+
+BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
 .NET SDK 10.0.400
   [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX2
-  Job-VRJNIH : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX2
+  Job-LYPYNU : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX2
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
 | Method               | Mean     | Error   | StdDev  | Ratio | Allocated | Alloc Ratio |
 |--------------------- |---------:|--------:|--------:|------:|----------:|------------:|
-| TestDotnetThreadPool | 133.1 ms | 0.64 ms | 0.60 ms |  1.00 |  32.13 KB |        1.00 |
-| TestSmartThreadPool  | 133.4 ms | 0.68 ms | 0.64 ms |  1.00 | 554.57 KB |       17.26 |
-| TestPowerThreadPool  | 135.4 ms | 0.32 ms | 0.27 ms |  1.02 | 820.15 KB |       25.52 |
+| TestDotnetThreadPool | 134.4 ms | 0.21 ms | 0.16 ms |  1.00 |  32.46 KB |        1.00 |
+| TestSmartThreadPool  | 134.4 ms | 0.90 ms | 0.80 ms |  1.00 | 555.48 KB |       17.11 |
+| TestPowerThreadPool  | 134.9 ms | 0.62 ms | 0.51 ms |  1.00 | 820.33 KB |       25.27 |
 
 ### BenchmarkSyncShortWork
 1,000,000個のタスクを実行し、それぞれのタスクで10回平方根計算を行う  
