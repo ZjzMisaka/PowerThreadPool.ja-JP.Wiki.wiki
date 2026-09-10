@@ -87,7 +87,7 @@ InvocationCount=1  UnrollFactor=1
 | TestPowerThreadPool | 14.788 ms | 2.1516 ms | 6.3439 ms | 11.714 ms |  4.54 |    1.94 | 1000.0000 |  15.98 MB |        6.54 |
 
 ### BenchmarkTotalExecutionTimeOfAllPriorityWork
-まず低優先度タスクを50個キューに入れ、その後、ループを使って低・中・高優先度タスクを200個キューに入れ、これら650個のタスクの総完了時間を計算する。  
+まず低優先度タスクを50個キューに入れ、その後、ループを使って低・中・高優先度タスクを200個キューに入れ、これら600個のタスクの総完了時間を計算する。  
 ```
 
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
