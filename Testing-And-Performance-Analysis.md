@@ -56,16 +56,16 @@ InvocationCount=1  UnrollFactor=1
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
 Unknown processor
 .NET SDK 10.0.401
-  [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX2
-  Job-SGTJAU : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX2
+  [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-LRLGRX : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
-| Method              | Mean     | Error    | StdDev   | Median   | Ratio | RatioSD | Allocated | Alloc Ratio |
-|-------------------- |---------:|---------:|---------:|---------:|------:|--------:|----------:|------------:|
-| TestTask            | 42.46 ms | 1.807 ms | 5.125 ms | 44.60 ms |  1.02 |    0.18 |  38.04 KB |        1.00 |
-| TestPowerThreadPool | 41.42 ms | 2.055 ms | 6.060 ms | 43.98 ms |  0.99 |    0.19 | 158.49 KB |        4.17 |
+| Method              | Mean     | Error    | StdDev   | Ratio | RatioSD | Allocated | Alloc Ratio |
+|-------------------- |---------:|---------:|---------:|------:|--------:|----------:|------------:|
+| TestTask            | 40.80 ms | 2.022 ms | 5.961 ms |  1.02 |    0.21 |  38.04 KB |        1.00 |
+| TestPowerThreadPool | 40.29 ms | 1.983 ms | 5.847 ms |  1.01 |    0.21 | 161.99 KB |        4.26 |
 
 
 ### BenchmarkAsyncShortWork
