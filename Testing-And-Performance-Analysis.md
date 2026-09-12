@@ -18,17 +18,17 @@ PowerThreadPoolは[綿密なテスト](https://app.codecov.io/gh/ZjzMisaka/Power
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
 Unknown processor
 .NET SDK 10.0.401
-  [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX2
-  Job-SGTJAU : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX2
+  [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-LRLGRX : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
-| Method               | Mean     | Error   | StdDev  | Ratio | Allocated | Alloc Ratio |
-|--------------------- |---------:|--------:|--------:|------:|----------:|------------:|
-| TestDotnetThreadPool | 133.3 ms | 0.31 ms | 0.26 ms |  1.00 |  32.13 KB |        1.00 |
-| TestSmartThreadPool  | 133.6 ms | 0.82 ms | 0.76 ms |  1.00 | 554.12 KB |       17.24 |
-| TestPowerThreadPool  | 134.5 ms | 1.08 ms | 1.01 ms |  1.01 | 742.23 KB |       23.10 |
+| Method               | Mean     | Error    | StdDev   | Ratio | RatioSD | Allocated | Alloc Ratio |
+|--------------------- |---------:|---------:|---------:|------:|--------:|----------:|------------:|
+| TestDotnetThreadPool | 73.03 ms | 1.257 ms | 1.114 ms |  1.00 |    0.02 |  32.13 KB |        1.00 |
+| TestSmartThreadPool  | 72.04 ms | 0.234 ms | 0.207 ms |  0.99 |    0.01 | 553.31 KB |       17.22 |
+| TestPowerThreadPool  | 72.04 ms | 0.246 ms | 0.230 ms |  0.99 |    0.01 | 742.09 KB |       23.09 |
 
 ### BenchmarkSyncShortWork
 1,000,000個のタスクを実行し、それぞれのタスクで10回平方根計算を行う  
@@ -37,17 +37,17 @@ InvocationCount=1  UnrollFactor=1
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
 Unknown processor
 .NET SDK 10.0.401
-  [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX2
-  Job-SGTJAU : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX2
+  [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-LRLGRX : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
-| Method               | Mean        | Error     | StdDev     | Median     | Ratio | RatioSD | Gen0       | Gen1      | Allocated | Alloc Ratio |
-|--------------------- |------------:|----------:|-----------:|-----------:|------:|--------:|-----------:|----------:|----------:|------------:|
-| TestDotnetThreadPool |    99.88 ms |  1.993 ms |   4.776 ms |   101.5 ms |  1.00 |    0.07 |  1000.0000 |         - |  30.52 MB |        1.00 |
-| TestSmartThreadPool  | 1,321.00 ms | 58.604 ms | 170.950 ms | 1,284.2 ms | 13.26 |    1.85 | 33000.0000 | 6000.0000 | 541.06 MB |       17.73 |
-| TestPowerThreadPool  |   547.26 ms | 10.663 ms |  11.851 ms |   542.2 ms |  5.49 |    0.32 | 39000.0000 |         - | 621.21 MB |       20.36 |
+| Method               | Mean       | Error    | StdDev    | Ratio | RatioSD | Gen0      | Allocated | Alloc Ratio |
+|--------------------- |-----------:|---------:|----------:|------:|--------:|----------:|----------:|------------:|
+| TestDotnetThreadPool |   218.4 ms |  4.31 ms |   5.13 ms |  1.00 |    0.03 |         - |  30.52 MB |        1.00 |
+| TestSmartThreadPool  | 1,775.9 ms | 36.39 ms | 107.29 ms |  8.14 |    0.52 | 6000.0000 | 540.51 MB |       17.71 |
+| TestPowerThreadPool  |   752.8 ms | 14.21 ms |  15.20 ms |  3.45 |    0.10 | 7000.0000 | 622.67 MB |       20.40 |
 
 ### BenchmarkAsyncWork
 50個のタスクを実行し、それぞれのタスクで3回 `await Task.Delay(10);` を実行する  
@@ -75,16 +75,16 @@ InvocationCount=1  UnrollFactor=1
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
 Unknown processor
 .NET SDK 10.0.401
-  [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX2
-  Job-SGTJAU : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX2
+  [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-LRLGRX : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
-| Method              | Mean      | Error     | StdDev    | Median   | Ratio | RatioSD | Allocated | Alloc Ratio |
-|-------------------- |----------:|----------:|----------:|---------:|------:|--------:|----------:|------------:|
-| TestTask            |  3.280 ms | 0.0178 ms | 0.0166 ms | 3.277 ms |  1.00 |    0.01 |   2.44 MB |        1.00 |
-| TestPowerThreadPool | 11.275 ms | 1.7478 ms | 5.1533 ms | 8.121 ms |  3.44 |    1.56 |  15.37 MB |        6.29 |
+| Method              | Mean      | Error     | StdDev    | Median    | Ratio | RatioSD | Allocated | Alloc Ratio |
+|-------------------- |----------:|----------:|----------:|----------:|------:|--------:|----------:|------------:|
+| TestTask            |  4.433 ms | 0.0428 ms | 0.0400 ms |  4.442 ms |  1.00 |    0.01 |   2.44 MB |        1.00 |
+| TestPowerThreadPool | 11.111 ms | 0.8267 ms | 2.3853 ms | 10.265 ms |  2.51 |    0.54 |  15.63 MB |        6.40 |
 
 ### BenchmarkTotalExecutionTimeOfAllPriorityWork
 まず低優先度タスクを50個キューに入れ、その後、ループを使って低・中・高優先度タスクを200個キューに入れ、これら600個のタスクの総完了時間を計算する。  
