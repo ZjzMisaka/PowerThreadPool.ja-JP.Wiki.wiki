@@ -9,7 +9,7 @@ PowerThreadPoolは[綿密なテスト](https://app.codecov.io/gh/ZjzMisaka/Power
 
 これにより、さまざまな状況下での堅牢性と信頼性を保証します。
 
-## ベンチマークテスト
+## [ベンチマークテスト](https://github.com/ZjzMisaka/PowerThreadPool/actions/runs/34751039818)
 
 ### BenchmarkSyncWork
 1,000個のタスクを実行し、それぞれのタスクで100,000回平方根計算を行う  
@@ -19,16 +19,16 @@ BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
 Unknown processor
 .NET SDK 10.0.401
   [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  Job-LRLGRX : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-CDYJCI : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
-| Method               | Mean     | Error    | StdDev   | Ratio | RatioSD | Allocated | Alloc Ratio |
-|--------------------- |---------:|---------:|---------:|------:|--------:|----------:|------------:|
-| TestDotnetThreadPool | 73.03 ms | 1.257 ms | 1.114 ms |  1.00 |    0.02 |  32.13 KB |        1.00 |
-| TestSmartThreadPool  | 72.04 ms | 0.234 ms | 0.207 ms |  0.99 |    0.01 | 553.31 KB |       17.22 |
-| TestPowerThreadPool  | 72.04 ms | 0.246 ms | 0.230 ms |  0.99 |    0.01 | 742.09 KB |       23.09 |
+| Method               | Mean     | Error    | StdDev   | Ratio | Allocated | Alloc Ratio |
+|--------------------- |---------:|---------:|---------:|------:|----------:|------------:|
+| TestDotnetThreadPool | 72.05 ms | 0.157 ms | 0.139 ms |  1.00 |  32.13 KB |        1.00 |
+| TestSmartThreadPool  | 72.09 ms | 0.203 ms | 0.180 ms |  1.00 | 553.11 KB |       17.21 |
+| TestPowerThreadPool  | 72.15 ms | 0.439 ms | 0.367 ms |  1.00 | 520.38 KB |       16.19 |
 
 ### BenchmarkSyncShortWork
 1,000,000個のタスクを実行し、それぞれのタスクで10回平方根計算を行う  
@@ -38,16 +38,16 @@ BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
 Unknown processor
 .NET SDK 10.0.401
   [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  Job-LRLGRX : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-CDYJCI : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
 | Method               | Mean       | Error    | StdDev    | Ratio | RatioSD | Gen0      | Allocated | Alloc Ratio |
 |--------------------- |-----------:|---------:|----------:|------:|--------:|----------:|----------:|------------:|
-| TestDotnetThreadPool |   218.4 ms |  4.31 ms |   5.13 ms |  1.00 |    0.03 |         - |  30.52 MB |        1.00 |
-| TestSmartThreadPool  | 1,775.9 ms | 36.39 ms | 107.29 ms |  8.14 |    0.52 | 6000.0000 | 540.51 MB |       17.71 |
-| TestPowerThreadPool  |   752.8 ms | 14.21 ms |  15.20 ms |  3.45 |    0.10 | 7000.0000 | 622.67 MB |       20.40 |
+| TestDotnetThreadPool |   217.5 ms |  3.87 ms |   3.62 ms |  1.00 |    0.02 |         - |  30.52 MB |        1.00 |
+| TestSmartThreadPool  | 1,799.5 ms | 44.18 ms | 130.26 ms |  8.28 |    0.61 | 6000.0000 | 540.14 MB |       17.70 |
+| TestPowerThreadPool  |   645.4 ms | 12.87 ms |  14.30 ms |  2.97 |    0.08 | 5000.0000 | 406.22 MB |       13.31 |
 
 ### BenchmarkAsyncWork
 50個のタスクを実行し、それぞれのタスクで3回 `await Task.Delay(10);` を実行する  
@@ -57,15 +57,16 @@ BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
 Unknown processor
 .NET SDK 10.0.401
   [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  Job-LRLGRX : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-CDYJCI : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
-| Method              | Mean     | Error    | StdDev   | Ratio | RatioSD | Allocated | Alloc Ratio |
-|-------------------- |---------:|---------:|---------:|------:|--------:|----------:|------------:|
-| TestTask            | 40.80 ms | 2.022 ms | 5.961 ms |  1.02 |    0.21 |  38.04 KB |        1.00 |
-| TestPowerThreadPool | 40.29 ms | 1.983 ms | 5.847 ms |  1.01 |    0.21 | 161.99 KB |        4.26 |
+| Method                       | Mean     | Error    | StdDev   | Ratio | RatioSD | Allocated | Alloc Ratio |
+|----------------------------- |---------:|---------:|---------:|------:|--------:|----------:|------------:|
+| TestTask                     | 40.94 ms | 2.077 ms | 6.123 ms |  1.02 |    0.21 |  38.04 KB |        1.00 |
+| TestPowerThreadPool          | 40.60 ms | 1.946 ms | 5.738 ms |  1.01 |    0.21 | 152.44 KB |        4.01 |
+| TestPowerThreadPoolWaitAsync | 40.23 ms | 1.942 ms | 5.725 ms |  1.00 |    0.20 | 153.31 KB |        4.03 |
 
 
 ### BenchmarkAsyncShortWork
@@ -76,15 +77,16 @@ BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
 Unknown processor
 .NET SDK 10.0.401
   [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  Job-LRLGRX : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-CDYJCI : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
-| Method              | Mean      | Error     | StdDev    | Median    | Ratio | RatioSD | Allocated | Alloc Ratio |
-|-------------------- |----------:|----------:|----------:|----------:|------:|--------:|----------:|------------:|
-| TestTask            |  4.433 ms | 0.0428 ms | 0.0400 ms |  4.442 ms |  1.00 |    0.01 |   2.44 MB |        1.00 |
-| TestPowerThreadPool | 11.111 ms | 0.8267 ms | 2.3853 ms | 10.265 ms |  2.51 |    0.54 |  15.63 MB |        6.40 |
+| Method                       | Mean      | Error     | StdDev    | Median    | Ratio | RatioSD | Allocated | Alloc Ratio |
+|----------------------------- |----------:|----------:|----------:|----------:|------:|--------:|----------:|------------:|
+| TestTask                     |  4.448 ms | 0.0474 ms | 0.0444 ms |  4.445 ms |  1.00 |    0.01 |   2.44 MB |        1.00 |
+| TestPowerThreadPool          | 11.751 ms | 0.8940 ms | 2.6220 ms | 10.606 ms |  2.64 |    0.59 |   14.3 MB |        5.86 |
+| TestPowerThreadPoolWaitAsync | 12.290 ms | 0.8866 ms | 2.6141 ms | 12.304 ms |  2.76 |    0.59 |  13.78 MB |        5.64 |
 
 ### BenchmarkTotalExecutionTimeOfAllPriorityWork
 まず低優先度タスクを50個キューに入れ、その後、ループを使って低・中・高優先度タスクを200個キューに入れ、これら600個のタスクの総完了時間を計算する。  
@@ -93,18 +95,18 @@ InvocationCount=1  UnrollFactor=1
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
 Unknown processor
 .NET SDK 10.0.401
-  [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX2
-  Job-SGTJAU : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX2
+  [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-CDYJCI : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
 | Method                                    | Mean     | Error   | StdDev  | Ratio | Allocated | Alloc Ratio |
 |------------------------------------------ |---------:|--------:|--------:|------:|----------:|------------:|
-| TestPriorityNotPropagatedThreadStaticSeed | 992.6 ms | 3.10 ms | 2.75 ms |  1.00 |   1.61 MB |        0.79 |
-| TestPriorityPropagatedViaPerPriorityLane  | 993.4 ms | 3.18 ms | 2.97 ms |  1.00 |   1.67 MB |        0.82 |
-| TestPriorityPropagatedViaSyncContext      | 991.6 ms | 1.44 ms | 1.13 ms |  1.00 |   1.45 MB |        0.71 |
-| TestPowerThreadPool                       | 990.5 ms | 0.30 ms | 0.23 ms |  1.00 |   2.04 MB |        1.00 |
+| TestPriorityNotPropagatedThreadStaticSeed | 985.9 ms | 0.26 ms | 0.20 ms |  1.00 |   1.56 MB |        0.80 |
+| TestPriorityPropagatedViaPerPriorityLane  | 989.4 ms | 0.51 ms | 0.40 ms |  1.00 |   1.69 MB |        0.87 |
+| TestPriorityPropagatedViaSyncContext      | 985.5 ms | 1.23 ms | 1.02 ms |  1.00 |    1.6 MB |        0.82 |
+| TestPowerThreadPool                       | 986.0 ms | 0.31 ms | 0.26 ms |  1.00 |   1.95 MB |        1.00 |
 
 ### BenchmarkTotalExecutionTimeOfHighPriorityWork
 まず低優先度タスクを50個キューに入れ、その後、ループを使って低・中・高優先度タスクを200個キューに入れ、200個の高優先度タスクの総完了時間を計算する。  
@@ -113,15 +115,15 @@ InvocationCount=1  UnrollFactor=1
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
 Unknown processor
 .NET SDK 10.0.401
-  [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX2
-  Job-SGTJAU : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX2
+  [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-CDYJCI : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
-| Method                                    | Mean     | Error    | StdDev    | Median   | Ratio | RatioSD | Allocated | Alloc Ratio |
-|------------------------------------------ |---------:|---------:|----------:|---------:|------:|--------:|----------:|------------:|
-| TestPriorityNotPropagatedThreadStaticSeed | 981.6 ms | 14.61 ms |  13.66 ms | 988.5 ms |  2.97 |    0.12 |   1.65 MB |        0.65 |
-| TestPriorityPropagatedViaPerPriorityLane  | 675.5 ms | 42.96 ms | 126.68 ms | 634.3 ms |  2.04 |    0.39 |   1.79 MB |        0.71 |
-| TestPriorityPropagatedViaSyncContext      | 661.3 ms | 30.54 ms |  83.60 ms | 667.0 ms |  2.00 |    0.26 |   1.36 MB |        0.54 |
-| TestPowerThreadPool                       | 331.2 ms |  6.52 ms |  13.46 ms | 324.1 ms |  1.00 |    0.06 |   2.53 MB |        1.00 |
+| Method                                    | Mean     | Error    | StdDev    | Ratio | RatioSD | Allocated | Alloc Ratio |
+|------------------------------------------ |---------:|---------:|----------:|------:|--------:|----------:|------------:|
+| TestPriorityNotPropagatedThreadStaticSeed | 972.3 ms | 19.14 ms |  35.48 ms |  2.82 |    0.12 |   1.53 MB |        1.00 |
+| TestPriorityPropagatedViaPerPriorityLane  | 673.8 ms | 51.57 ms | 152.06 ms |  1.96 |    0.44 |   1.54 MB |        1.01 |
+| TestPriorityPropagatedViaSyncContext      | 682.8 ms | 38.38 ms | 110.75 ms |  1.98 |    0.32 |   1.57 MB |        1.02 |
+| TestPowerThreadPool                       | 344.5 ms |  6.66 ms |   8.18 ms |  1.00 |    0.03 |   1.53 MB |        1.00 |
