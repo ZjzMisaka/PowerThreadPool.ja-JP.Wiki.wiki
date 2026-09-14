@@ -50,41 +50,41 @@ PTP を使うことで、タスク全体が優先度管理を受け、正しく�
 First enqueue 50 low priority tasks, then use a loop to enqueue 200 low, medium, and high priority tasks, and compute the total completion time of these 600 tasks.  
 ```
 
-BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.32995) (Hyper-V)
+BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
 Unknown processor
-.NET SDK 10.0.302
-  [Host]     : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  Job-VBUYPT : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+.NET SDK 10.0.401
+  [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-CDYJCI : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
 | Method                                    | Mean     | Error   | StdDev  | Ratio | Allocated | Alloc Ratio |
 |------------------------------------------ |---------:|--------:|--------:|------:|----------:|------------:|
-| TestPriorityNotPropagatedThreadStaticSeed | 980.9 ms | 0.42 ms | 0.35 ms |  1.00 |    1.7 MB |        0.52 |
-| TestPriorityPropagatedViaPerPriorityLane  | 981.4 ms | 0.95 ms | 0.84 ms |  1.00 |   1.77 MB |        0.54 |
-| TestPriorityPropagatedViaSyncContext      | 980.9 ms | 0.57 ms | 0.48 ms |  1.00 |    1.5 MB |        0.46 |
-| TestPowerThreadPool                       | 982.9 ms | 1.55 ms | 1.37 ms |  1.00 |   3.28 MB |        1.00 |
+| TestPriorityNotPropagatedThreadStaticSeed | 985.9 ms | 0.26 ms | 0.20 ms |  1.00 |   1.56 MB |        0.80 |
+| TestPriorityPropagatedViaPerPriorityLane  | 989.4 ms | 0.51 ms | 0.40 ms |  1.00 |   1.69 MB |        0.87 |
+| TestPriorityPropagatedViaSyncContext      | 985.5 ms | 1.23 ms | 1.02 ms |  1.00 |    1.6 MB |        0.82 |
+| TestPowerThreadPool                       | 986.0 ms | 0.31 ms | 0.26 ms |  1.00 |   1.95 MB |        1.00 |
 
 **BenchmarkTotalExecutionTimeOfHighPriorityWork**  
 First enqueue 50 low priority tasks, then use a loop to enqueue 200 low, medium, and high priority tasks, and compute the total completion time of the 200 high priority tasks.  
 ```
 
-BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.32995) (Hyper-V)
+BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
 Unknown processor
-.NET SDK 10.0.302
-  [Host]     : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  Job-VBUYPT : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+.NET SDK 10.0.401
+  [Host]     : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-CDYJCI : .NET 8.0.30 (8.0.3026.36720), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
 | Method                                    | Mean     | Error    | StdDev    | Ratio | RatioSD | Allocated | Alloc Ratio |
 |------------------------------------------ |---------:|---------:|----------:|------:|--------:|----------:|------------:|
-| TestPriorityNotPropagatedThreadStaticSeed | 969.3 ms | 18.64 ms |  26.13 ms |  2.94 |    0.08 |   1.68 MB |        0.88 |
-| TestPriorityPropagatedViaPerPriorityLane  | 672.2 ms | 51.09 ms | 150.65 ms |  2.04 |    0.45 |   1.32 MB |        0.69 |
-| TestPriorityPropagatedViaSyncContext      | 722.5 ms | 44.80 ms | 132.10 ms |  2.19 |    0.40 |   1.72 MB |        0.90 |
-| TestPowerThreadPool                       | 330.2 ms |  1.24 ms |   1.04 ms |  1.00 |    0.00 |   1.91 MB |        1.00 |
+| TestPriorityNotPropagatedThreadStaticSeed | 972.3 ms | 19.14 ms |  35.48 ms |  2.82 |    0.12 |   1.53 MB |        1.00 |
+| TestPriorityPropagatedViaPerPriorityLane  | 673.8 ms | 51.57 ms | 152.06 ms |  1.96 |    0.44 |   1.54 MB |        1.01 |
+| TestPriorityPropagatedViaSyncContext      | 682.8 ms | 38.38 ms | 110.75 ms |  1.98 |    0.32 |   1.57 MB |        1.02 |
+| TestPowerThreadPool                       | 344.5 ms |  6.66 ms |   8.18 ms |  1.00 |    0.03 |   1.53 MB |        1.00 |
 
 **例 2. 制御プリミティブ:**  
 `PauseIfRequested` や `StopIfRequested` のような、現在の `Worker` コンテキストを必要とする制御 API は、通常 PTP の Worker 上から呼び出されることが前提になっています。  
