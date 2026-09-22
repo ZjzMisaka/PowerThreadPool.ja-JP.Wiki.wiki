@@ -9,7 +9,7 @@ PowerThreadPoolは[綿密なテスト](https://app.codecov.io/gh/ZjzMisaka/Power
 
 これにより、さまざまな状況下での堅牢性と信頼性を保証します。
 
-## [ベンチマークテスト](https://github.com/ZjzMisaka/PowerThreadPool/actions/runs/34751039818)
+## [ベンチマークテスト](https://github.com/ZjzMisaka/PowerThreadPool/actions/runs/35727057498)
 
 ### BenchmarkSyncWork
 1,000個のタスクを実行し、それぞれのタスクで100,000回平方根計算を行う  
