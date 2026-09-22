@@ -11,6 +11,8 @@ PowerThreadPoolは[綿密なテスト](https://app.codecov.io/gh/ZjzMisaka/Power
 
 ## [ベンチマークテスト](https://github.com/ZjzMisaka/PowerThreadPool/actions/runs/35727057498)
 
+> self-hosted runner (i5-14600KF)
+
 ### BenchmarkSyncWork
 1,000個のタスクを実行し、それぞれのタスクで100,000回平方根計算を行う  
 ```
