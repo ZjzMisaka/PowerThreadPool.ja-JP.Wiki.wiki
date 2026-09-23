@@ -21,16 +21,16 @@ BenchmarkDotNet v0.14.0, Windows 11 (10.0.26200.9457)
 Unknown processor
 .NET SDK 10.0.401
   [Host]     : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
-  Job-VWCXHI : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
+  Job-NSHNGA : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
 | Method               | Mean     | Error    | StdDev   | Ratio | RatioSD | Allocated | Alloc Ratio |
 |--------------------- |---------:|---------:|---------:|------:|--------:|----------:|------------:|
-| TestDotnetThreadPool | 13.04 ms | 0.255 ms | 0.226 ms |  1.00 |    0.02 |  32.13 KB |        1.00 |
-| TestSmartThreadPool  | 12.91 ms | 0.039 ms | 0.033 ms |  0.99 |    0.02 | 555.02 KB |       17.27 |
-| TestPowerThreadPool  | 12.89 ms | 0.040 ms | 0.033 ms |  0.99 |    0.02 | 488.74 KB |       15.21 |
+| TestDotnetThreadPool | 13.11 ms | 0.222 ms | 0.228 ms |  1.00 |    0.02 |  32.13 KB |        1.00 |
+| TestSmartThreadPool  | 12.82 ms | 0.035 ms | 0.027 ms |  0.98 |    0.02 | 555.02 KB |       17.27 |
+| TestPowerThreadPool  | 12.91 ms | 0.067 ms | 0.060 ms |  0.98 |    0.02 | 487.36 KB |       15.17 |
 
 ### BenchmarkSyncShortWork
 1,000,000個のタスクを実行し、それぞれのタスクで10回平方根計算を行う  
@@ -40,17 +40,17 @@ BenchmarkDotNet v0.14.0, Windows 11 (10.0.26200.9457)
 Unknown processor
 .NET SDK 10.0.401
   [Host]     : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
-  Job-VWCXHI : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
+  Job-NSHNGA : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
-| Method                                 | Mean       | Error    | StdDev   | Ratio | RatioSD | Gen0       | Gen1      | Allocated | Alloc Ratio |
-|--------------------------------------- |-----------:|---------:|---------:|------:|--------:|-----------:|----------:|----------:|------------:|
-| TestDotnetThreadPool                   |   174.2 ms |  3.41 ms |  5.69 ms |  1.00 |    0.05 |  2000.0000 | 1000.0000 |  30.52 MB |        1.00 |
-| TestSmartThreadPool                    | 2,546.8 ms | 25.86 ms | 24.19 ms | 14.64 |    0.50 | 44000.0000 |         - | 534.19 MB |       17.50 |
-| TestPowerThreadPool                    |   375.0 ms |  4.81 ms |  4.50 ms |  2.15 |    0.08 | 33000.0000 |         - |  400.1 MB |       13.11 |
-| TestPowerThreadPoolDisableWorkTracking |   303.9 ms |  2.60 ms |  2.44 ms |  1.75 |    0.06 | 29000.0000 |         - | 353.01 MB |       11.57 |
+| Method                                 | Mean       | Error   | StdDev  | Ratio | RatioSD | Gen0       | Gen1      | Allocated | Alloc Ratio |
+|--------------------------------------- |-----------:|--------:|--------:|------:|--------:|-----------:|----------:|----------:|------------:|
+| TestDotnetThreadPool                   |   167.8 ms | 3.29 ms | 4.62 ms |  1.00 |    0.04 |  2000.0000 | 1000.0000 |  30.52 MB |        1.00 |
+| TestSmartThreadPool                    | 2,193.3 ms | 7.34 ms | 6.51 ms | 13.08 |    0.40 | 44000.0000 |         - | 534.15 MB |       17.50 |
+| TestPowerThreadPool                    |   361.3 ms | 2.28 ms | 2.13 ms |  2.15 |    0.07 | 31000.0000 | 1000.0000 | 373.84 MB |       12.25 |
+| TestPowerThreadPoolDisableWorkTracking |   298.5 ms | 2.43 ms | 2.28 ms |  1.78 |    0.06 | 27000.0000 | 1000.0000 | 328.07 MB |       10.75 |
 
 ### BenchmarkAsyncWork
 50個のタスクを実行し、それぞれのタスクで3回 `await Task.Delay(10);` を実行する  
@@ -60,16 +60,16 @@ BenchmarkDotNet v0.14.0, Windows 11 (10.0.26200.9457)
 Unknown processor
 .NET SDK 10.0.401
   [Host]     : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
-  Job-VWCXHI : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
+  Job-NSHNGA : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
 | Method                       | Mean     | Error    | StdDev   | Ratio | RatioSD | Allocated | Alloc Ratio |
 |----------------------------- |---------:|---------:|---------:|------:|--------:|----------:|------------:|
-| TestTask                     | 43.32 ms | 0.835 ms | 0.820 ms |  1.00 |    0.03 |  38.04 KB |        1.00 |
-| TestPowerThreadPool          | 43.11 ms | 0.566 ms | 0.530 ms |  1.00 |    0.02 | 150.68 KB |        3.96 |
-| TestPowerThreadPoolWaitAsync | 43.80 ms | 0.827 ms | 0.773 ms |  1.01 |    0.03 | 151.83 KB |        3.99 |
+| TestTask                     | 43.90 ms | 0.753 ms | 0.667 ms |  1.00 |    0.02 |  38.32 KB |        1.00 |
+| TestPowerThreadPool          | 44.01 ms | 0.851 ms | 0.836 ms |  1.00 |    0.02 | 113.23 KB |        2.95 |
+| TestPowerThreadPoolWaitAsync | 43.79 ms | 0.602 ms | 0.563 ms |  1.00 |    0.02 |  114.7 KB |        2.99 |
 
 
 ### BenchmarkAsyncShortWork
@@ -80,17 +80,17 @@ BenchmarkDotNet v0.14.0, Windows 11 (10.0.26200.9457)
 Unknown processor
 .NET SDK 10.0.401
   [Host]     : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
-  Job-VWCXHI : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
+  Job-NSHNGA : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
 | Method                                          | Mean     | Error   | StdDev  | Ratio | RatioSD | Gen0       | Gen1      | Allocated | Alloc Ratio |
 |------------------------------------------------ |---------:|--------:|--------:|------:|--------:|-----------:|----------:|----------:|------------:|
-| TestTask                                        | 200.6 ms | 2.17 ms | 1.82 ms |  1.00 |    0.01 |  1000.0000 |         - |  24.41 MB |        1.00 |
-| TestPowerThreadPool                             | 134.3 ms | 2.69 ms | 4.77 ms |  0.67 |    0.02 | 37000.0000 | 4000.0000 | 446.42 MB |       18.28 |
-| TestPowerThreadPoolWaitAsync                    | 134.8 ms | 2.64 ms | 2.59 ms |  0.67 |    0.01 | 37000.0000 | 5000.0000 | 442.33 MB |       18.12 |
-| TestPowerThreadPoolWaitAsyncDisableWorkTracking | 129.2 ms | 2.56 ms | 5.05 ms |  0.64 |    0.03 | 36000.0000 | 4000.0000 | 435.43 MB |       17.83 |
+| TestTask                                        | 197.9 ms | 2.28 ms | 2.13 ms |  1.00 |    0.01 |  1000.0000 |         - |  24.41 MB |        1.00 |
+| TestPowerThreadPool                             | 113.4 ms | 2.22 ms | 3.71 ms |  0.57 |    0.02 | 15000.0000 | 1000.0000 | 183.11 MB |        7.50 |
+| TestPowerThreadPoolWaitAsync                    | 123.7 ms | 2.44 ms | 2.81 ms |  0.62 |    0.02 | 15000.0000 | 1000.0000 | 183.11 MB |        7.50 |
+| TestPowerThreadPoolWaitAsyncDisableWorkTracking | 114.1 ms | 2.15 ms | 2.01 ms |  0.58 |    0.01 | 15000.0000 | 1000.0000 | 178.54 MB |        7.31 |
 
 ### BenchmarkTotalExecutionTimeOfAllPriorityWork
 まず低優先度タスクを50個キューに入れ、その後、ループを使って低・中・高優先度タスクを200個キューに入れ、これら600個のタスクの総完了時間を計算する。  
@@ -100,17 +100,17 @@ BenchmarkDotNet v0.14.0, Windows 11 (10.0.26200.9457)
 Unknown processor
 .NET SDK 10.0.401
   [Host]     : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
-  Job-VWCXHI : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
+  Job-NSHNGA : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
-| Method                                    | Mean     | Error   | StdDev  | Ratio | RatioSD | Allocated | Alloc Ratio |
-|------------------------------------------ |---------:|--------:|--------:|------:|--------:|----------:|------------:|
-| TestPriorityNotPropagatedThreadStaticSeed | 206.5 ms | 4.03 ms | 7.17 ms |  1.00 |    0.05 |   1.73 MB |        0.87 |
-| TestPriorityPropagatedViaPerPriorityLane  | 206.9 ms | 4.10 ms | 7.07 ms |  1.00 |    0.05 |   1.72 MB |        0.87 |
-| TestPriorityPropagatedViaSyncContext      | 209.4 ms | 4.11 ms | 7.31 ms |  1.01 |    0.05 |   1.86 MB |        0.94 |
-| TestPowerThreadPool                       | 207.2 ms | 3.99 ms | 6.44 ms |  1.00 |    0.04 |   1.97 MB |        1.00 |
+| Method                                    | Mean     | Error   | StdDev  | Median   | Ratio | RatioSD | Allocated | Alloc Ratio |
+|------------------------------------------ |---------:|--------:|--------:|---------:|------:|--------:|----------:|------------:|
+| TestPriorityNotPropagatedThreadStaticSeed | 206.0 ms | 3.99 ms | 5.47 ms | 204.9 ms |  0.99 |    0.05 |   1.71 MB |        0.97 |
+| TestPriorityPropagatedViaPerPriorityLane  | 206.2 ms | 3.69 ms | 6.46 ms | 206.0 ms |  0.99 |    0.05 |   1.61 MB |        0.91 |
+| TestPriorityPropagatedViaSyncContext      | 207.1 ms | 3.92 ms | 4.36 ms | 207.8 ms |  0.99 |    0.05 |    1.4 MB |        0.79 |
+| TestPowerThreadPool                       | 209.1 ms | 4.15 ms | 9.02 ms | 205.0 ms |  1.00 |    0.06 |   1.77 MB |        1.00 |
 
 ### BenchmarkTotalExecutionTimeOfHighPriorityWork
 まず低優先度タスクを50個キューに入れ、その後、ループを使って低・中・高優先度タスクを200個キューに入れ、200個の高優先度タスクの総完了時間を計算する。  
@@ -120,14 +120,14 @@ BenchmarkDotNet v0.14.0, Windows 11 (10.0.26200.9457)
 Unknown processor
 .NET SDK 10.0.401
   [Host]     : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
-  Job-VWCXHI : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
+  Job-NSHNGA : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
-| Method                                    | Mean      | Error     | StdDev    | Median    | Ratio | RatioSD | Allocated | Alloc Ratio |
-|------------------------------------------ |----------:|----------:|----------:|----------:|------:|--------:|----------:|------------:|
-| TestPriorityNotPropagatedThreadStaticSeed | 205.82 ms |  4.108 ms |  8.754 ms | 206.39 ms |  2.37 |    0.20 |   1.67 MB |        1.28 |
-| TestPriorityPropagatedViaPerPriorityLane  | 127.51 ms | 17.437 ms | 51.413 ms | 109.50 ms |  1.47 |    0.60 |   1.69 MB |        1.30 |
-| TestPriorityPropagatedViaSyncContext      | 142.14 ms | 17.854 ms | 52.642 ms | 133.43 ms |  1.64 |    0.62 |   1.25 MB |        0.96 |
-| TestPowerThreadPool                       |  87.22 ms |  2.249 ms |  6.194 ms |  86.98 ms |  1.00 |    0.10 |   1.31 MB |        1.00 |
+| Method                                    | Mean     | Error    | StdDev   | Median   | Ratio | RatioSD | Allocated | Alloc Ratio |
+|------------------------------------------ |---------:|---------:|---------:|---------:|------:|--------:|----------:|------------:|
+| TestPriorityNotPropagatedThreadStaticSeed | 209.8 ms |  3.99 ms |  5.05 ms | 209.6 ms |  2.03 |    0.08 |   1.54 MB |        1.22 |
+| TestPriorityPropagatedViaPerPriorityLane  | 142.7 ms | 15.24 ms | 44.94 ms | 130.4 ms |  1.38 |    0.43 |   1.55 MB |        1.24 |
+| TestPriorityPropagatedViaSyncContext      | 158.5 ms | 15.88 ms | 46.81 ms | 179.1 ms |  1.53 |    0.45 |   1.51 MB |        1.20 |
+| TestPowerThreadPool                       | 103.6 ms |  2.03 ms |  3.16 ms | 103.7 ms |  1.00 |    0.04 |   1.26 MB |        1.00 |
