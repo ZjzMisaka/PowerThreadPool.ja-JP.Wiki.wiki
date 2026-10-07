@@ -78,6 +78,13 @@ WorkPlacementPolicy WorkPlacementPolicy;
 bool AutoCheckStopOnAsyncTask;
 ```
 
+**作業の追跡を有効にします.**  
+true の場合、WorkID を介して作業を制御できます.  
+
+```csharp
+bool EnableWorkTracking;
+```
+
 ## 列挙型 (Enum)
 ```csharp
 enum WorkPlacementPolicy { PreferLocalWorker, PreferIdleThenLocal, PreferIdleThenLeastLoaded };
