@@ -35,14 +35,14 @@ Action<ExecuteResult<object>> DefaultCallback;
 bool StartSuspended;
 ```
 
+**作業結果を保存するかどうか.**
+```csharp
+bool ShouldStoreResult;
+```
+
 **先入先出 (FIFO) または 後入先出 (LIFO) または デック (Deque).**  
 ```csharp
 QueueType QueueType;
-```
-
-**スレッドプールの起動時に結果ストレージをクリアするかどうかを決定します.**  
-```csharp
-bool ClearResultStorageWhenPoolStart;
 ```
 
 **スレッドプールの起動時に失敗したタスクの記録をクリアするかどうかを決定します.**  
@@ -73,6 +73,12 @@ bool StealOneWorkOnly;
 **使用状況メトリクスの収集（回数や継続時間を含む）が有効かどうかを示します。**
 ```csharp
 bool EnableStatisticsCollection;
+```
+
+**作業の追跡を有効にします.**  
+true の場合、WorkID を介して作業を制御できます.  
+```csharp
+bool EnableWorkTracking;
 ```
 
 ## 列挙型 (Enum)
