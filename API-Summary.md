@@ -65,10 +65,6 @@ start | start から end までの反復処理を並列的に実行します。 
 | ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null) | ソースコレクション内の各要素に対して並列的なループを作成し、指定された操作を実行します。 | グループオブジェクト |
 | ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null) | ソースコレクション内の各要素に対して並列的なループを作成し、指定された操作を実行します。 | グループオブジェクト |
 | ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null) | ソースコレクション内の各要素に対して並列的なループを作成し、指定された操作を実行します。 | グループオブジェクト |
-| Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null) | 監視可能なコレクションの変化を監視し、指定されたアクションを使用してコレクション内の各要素を処理します。 | グループオブジェクト |
-| Watch<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null) | 監視可能なコレクションの変化を監視し、指定されたアクションを使用してコレクション内の各要素を処理します。 | グループオブジェクト |
-| StopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false) | 監視可能なコレクションの変化を監視する作業を停止します。 | - |
-| ForceStopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false) | 監視可能なコレクションの変化を監視する作業を強制停止します。 | - |
 | Start() | スレッド プールの実行を開始します (PowerPoolOption.StartSuspended が true の場合のみ)。 | - |
 | ClearResultStorage() | 結果ストレージをクリアします。 | - |
 | ClearResultStorage(WorkID workID) | 指定されたタスク ID の結果ストレージをクリアします。 | - |
