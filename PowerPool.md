@@ -35,6 +35,12 @@ int WaitingWorkCount;
 IEnumerable<WorkID> WaitingWorkIds;
 ```
 [読み取り専用]  
+**非同期タスク数**  
+現在キュー投入済みでまだ完了していない非同期タスクの数。
+```csharp
+int AsyncWorkCount;
+```
+[Get only]  
 **実行中のワーカー数**
 ```csharp
 int RunningWorkerCount;
