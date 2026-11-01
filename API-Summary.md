@@ -10,12 +10,6 @@
 | Wait(WorkID id, CancellationToken cancellationToken, bool helpWhileWaiting = false) | 指定されたタスクが終了するまで呼び出し元スレッドをブロックします。 | タスクが実行されていない場合は false を返します |
 | Wait(IEnumerable<WorkID> idList, bool helpWhileWaiting = false) | 指定されたタスクが終了するまで呼び出し元スレッドをブロックします。 | 実行されていないタスクのIDリストを返します |
 | Wait(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool helpWhileWaiting = false) | 指定されたタスクが終了するまで呼び出し元スレッドをブロックします。 | 実行されていないタスクのIDリストを返します |
-| WaitAsync(bool helpWhileWaiting = false) | すべてのタスクが終了するまでスレッドを非同期にブロックします。 | Task |
-| WaitAsync(CancellationToken cancellationToken, bool helpWhileWaiting = false) | すべてのタスクが終了するまでスレッドを非同期にブロックします。 | Task |
-| WaitAsync(WorkID id, bool helpWhileWaiting = false) | 指定されたタスクが終了するまでスレッドを非同期にブロックします。 | (Task) タスクが実行されていない場合は false を返します |
-| WaitAsync(WorkID id, CancellationToken cancellationToken, bool helpWhileWaiting = false) | 指定されたタスクが終了するまでスレッドを非同期にブロックします。 | (Task) タスクが実行されていない場合は false を返します |
-| WaitAsync(IEnumerable<WorkID> idList, bool helpWhileWaiting = false) | 指定されたタスクが終了するまでスレッドを非同期にブロックします。 | (Task) 実行されていないタスクのIDリストを返します |
-| WaitAsync(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool helpWhileWaiting = false) | 指定されたタスクが終了するまでスレッドを非同期にブロックします。 | (Task) 実行されていないタスクのIDリストを返します |
 | Fetch<TResult>(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
 | Fetch<TResult>(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
 | Fetch(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false) | タスクの結果を取得します。 | タスク結果 |
@@ -42,7 +36,7 @@
 | Pause() | すべてのスレッドを一時停止します。 | - |
 | Pause(WorkID id) | ID に基づいてスレッドを一時停止します。 | タスク ID が存在する場合 |
 | Pause(IEnumerable<WorkID> idList) | ID リストに基づいてスレッドを一時停止します。 | 存在しないタスクの ID リストを返します |
-| Resume(bool resumeThreadPausedById = false) | すべてのスレッドを再開します。 | - |
+| Resume(bool resumeWorkPausedByID = false) | すべてのスレッドを再開します。 | - |
 | Resume(WorkID id) | ID に基づいてスレッドを再開します。 | タスク ID が存在する場合 |
 | Resume(IEnumerable<WorkID> idList) | ID リストに基づいてスレッドを再開します。 | 存在しないタスクの ID リストを返します |
 | Cancel() | 実行されていないすべてのタスクをキャンセルします。 | - |
@@ -69,5 +63,4 @@ start | start から end までの反復処理を並列的に実行します。 
 | ClearResultStorage() | 結果ストレージをクリアします。 | - |
 | ClearResultStorage(WorkID workID) | 指定されたタスク ID の結果ストレージをクリアします。 | - |
 | ClearResultStorage(IEnumerable<WorkID> workIDList) | 指定されたタスク ID リストの結果ストレージをクリアします。 | - |
-| ClearFailedWorkRecord() | 失敗したタスクの記録をクリアします。 | - |
 | Dispose() | すべてのタスクスレッドを停止、強制停止、および終了しようとします。 | - |

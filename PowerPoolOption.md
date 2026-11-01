@@ -45,10 +45,6 @@ bool ShouldStoreResult;
 QueueType QueueType;
 ```
 
-**スレッドプールの起動時に失敗したタスクの記録をクリアするかどうかを決定します.**  
-```csharp
-bool ClearFailedWorkRecordWhenPoolStart;
-```
 
 **型が `IStealablePriorityCollection<T>` の `WorkItemBase` ジェネリックインスタンスを作成するためのファクトリ関数.**  
 ```csharp

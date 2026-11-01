@@ -32,20 +32,6 @@ IEnumerable<WorkID> WaitingWorkIds;
 ```
 
 [読み取り専用]  
-**失敗したタスクの数**  
-スレッドプールが再起動されると、この値はゼロにリセットされます。  
-```csharp
-int FailedWorkCount;
-```
-
-[読み取り専用]  
-**失敗したタスク ID のリスト**  
-スレッドプールが再起動されると、このリストはクリアされます。  
-```csharp
-IEnumerable<WorkID> FailedWorkList;
-```
-
-[読み取り専用]  
 **実行中のワーカー数**  
 ```csharp
 int RunningWorkerCount;

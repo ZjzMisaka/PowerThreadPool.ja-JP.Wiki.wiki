@@ -9,7 +9,7 @@ TResult Result;
 ```
 [読み取り専用] **タスクの状態.**
 ```csharp
-Status Status;
+WorkStatus Status;
 ```
 [読み取り専用] **結果が見つかったかどうか.**
 ```csharp
