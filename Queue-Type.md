@@ -6,7 +6,7 @@
 ```csharp
 powerPool.PowerPoolOption = new PowerPoolOption()
 {
-    QueueType = QueueType.LIFO,
+    QueueType = QueueType.Stack,
 };
 ```
 

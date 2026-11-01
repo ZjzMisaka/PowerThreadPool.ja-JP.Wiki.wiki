@@ -21,7 +21,7 @@ powerPool.QueueWorkItem(() =>
 ```csharp
 powerPool.WorkEnded += (s, e) =>
 {
-    if (!e.Succeed)
+    if (!e.IsSucceeded)
     {
         Console.WriteLine(e.Exception.Message);
     }
@@ -35,16 +35,16 @@ powerPool.WorkEnded += (s, e) =>
 ```csharp
 powerPool.ErrorOccurred += (s, e) =>
 {
-    if (e.ErrorFrom == ErrorFrom.Callback)
+    if (e.ErrorSource == ErrorSource.Callback)
     {
         Console.WriteLine(e.Exception.Message);
     }
 };
 ```
 
-### `ErrorFrom` 列挙型
+### `ErrorSource` 列挙型
 ```csharp
-enum ErrorFrom
+enum ErrorSource
 {
     Callback,
     DefaultCallback,

@@ -3,14 +3,14 @@ PowerPool クラス内の多くのフィールドは、スレッドプールの�
 [読み取り専用]  
 **スレッドプールが実行中かどうか**  
 ```csharp
-bool PoolRunning;
+bool IsRunning;
 ```
 
 [読み取り専用]  
 **スレッドプールが停止中かどうか (ユーザーが Stop(...) を呼び出した場合)**  
-スレッドプールがアイドル状態になると、`PoolStopping` は `false` になります。  
+スレッドプールがアイドル状態になると、`IsStopping` は `false` になります。  
 ```csharp
-bool PoolStopping;
+bool IsStopping;
 ```
 
 [読み取り専用]  
@@ -28,7 +28,7 @@ int WaitingWorkCount;
 [読み取り専用]  
 **待機中のタスク ID のリスト**  
 ```csharp
-IEnumerable<WorkID> WaitingWorkList;
+IEnumerable<WorkID> WaitingWorkIds;
 ```
 
 [読み取り専用]  
@@ -74,7 +74,7 @@ long TotalQueueTime;
 **実行時間の合計 (ミリ秒)**  
 スレッドプールが再起動されると、この値はリセットされます。  
 ```csharp
-long TotalExecuteTime;
+long TotalExecutionTime;
 ```
 
 [読み取り専用]  
@@ -88,7 +88,7 @@ long AverageQueueTime;
 **実行の平均時間 (ミリ秒)**  
 スレッドプールが再起動されると、この値はリセットされます。  
 ```csharp
-long AverageExecuteTime;
+long AverageExecutionTime;
 ```
 
 [読み取り専用]  

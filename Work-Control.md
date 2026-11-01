@@ -20,7 +20,7 @@
 タスクロジック内に一時停止ポイントを挿入します。  
 **StopIfRequested(...)**  
 タスクロジック内に停止ポイントを挿入します。引数として `停止処理前に実行する関数` を使用できます。  
-**CheckIfRequestedStop()**  
+**IsStopRequested()**  
 タスクロジック内にチェックポイントを挿入し、`Stop(...)` が呼び出されたかを確認します。
 
 ### サンプルコード
@@ -33,7 +33,7 @@ WorkID id0 = powerPool.QueueWorkItem(() =>
     while (true)
     {
         powerPool.PauseIfRequested();
-        if (powerPool.CheckIfRequestedStop())
+        if (powerPool.IsStopRequested())
         {
             return true;
         }
@@ -72,14 +72,14 @@ PowerThreadPool は `CancellationTokenSource` と `ManualResetEvent` の操作�
 
 #### 協調制御
 
-タスクロジック内で `PauseIfRequested[Async]()`、`StopIfRequested(...)`、または `CheckIfRequestedStop()`（例えば、ループや時間のかかるロジックのノード内）を挿入して、実行フローを管理できます。`Pause`、`Resume`、または `Stop` 関数を呼び出すと、ロジックが予期した位置で一時停止、再開、または停止します。これらの関数の引数としてタスク ID を使用することで、他のタスクが影響を受けないようにできます。  
+タスクロジック内で `PauseIfRequested[Async]()`、`StopIfRequested(...)`、または `IsStopRequested()`（例えば、ループや時間のかかるロジックのノード内）を挿入して、実行フローを管理できます。`Pause`、`Resume`、または `Stop` 関数を呼び出すと、ロジックが予期した位置で一時停止、再開、または停止します。これらの関数の引数としてタスク ID を使用することで、他のタスクが影響を受けないようにできます。  
 これらの文をロジックに挿入しなければ、チェックや制御による性能オーバーヘッドは当然発生しません。これは協調的制御のもう一つの利点であり、必要としないユーザーにとっては、この機能は存在していないのと同じです。  
 - **PauseIfRequested\[Async\]()**：タスクロジック内でこの関数を呼び出すと、`Pause(...)` が呼び出されたときにタスクがその場で一時停止します。  
 - **StopIfRequested(Func\<bool\> beforeStop = null)**：タスクロジック内でこの関数を呼び出すと、`Stop(...)` が呼び出されたときにタスクがその場で停止します。  
   ロジックを終了するために、この関数は `PowerThreadPool.Exceptions.WorkStopException` をスローします。`WorkStopException` はタスクを停止するためだけに使用されるため、これをキャッチしないでください。PowerThreadPool が自動的に処理します。  
   停止前にいくつかの操作（例えば、非管理リソースの解放）を実行したい場合、または特定の条件下で停止を防ぎたい場合は、引数 `beforeStop` を使用することをお勧めします。  
-  この方法でロジックを終了したくない場合は、`CheckIfRequestedStop` を使用することもできます。  
-- **CheckIfRequestedStop()**：タスクロジック内でこの関数を呼び出して、`Stop(...)` が呼び出されたかどうかを確認します。  
+  この方法でロジックを終了したくない場合は、`IsStopRequested` を使用することもできます。  
+- **IsStopRequested()**：タスクロジック内でこの関数を呼び出して、`Stop(...)` が呼び出されたかどうかを確認します。  
   `true` を返す場合、いくつかの前処理操作（例えば、非管理リソースの解放）を実行した後、安全にロジックを終了できます。状況に応じて、停止要求を無視することも選択できます。  
   この方法でタスクを停止すると、`WorkStopped` イベントはトリガーされず、タスクが正常に完了したと見なされます。  
 - **CancellationToken**：`CancellationToken` を受け取るオーバーロードを使用することで、自分のロジックで利用したり、その `CancellationToken` をサードパーティのコードに渡したりできます。  
@@ -125,7 +125,7 @@ WorkID workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
-        if (powerPool.CheckIfRequestedStop())
+        if (powerPool.IsStopRequested())
         {
             // return 前に何かを実行
             return;
@@ -213,9 +213,9 @@ powerPool.Fetch<int>(x => x.Result >= 3);
 #### 保存された実行結果のクリア
 
 保存された実行結果をクリアする方法は以下の 3 つです：  
-- `PowerPoolOption.ClearResultStorageWhenPoolStart` を `true` に設定します。この設定により、スレッドプールが再実行状態に入るときに保存された実行結果がクリアされます。  
+- `PowerPoolOption.ClearResultStorageWhenPoolStarts` を `true` に設定します。この設定により、スレッドプールが再実行状態に入るときに保存された実行結果がクリアされます。  
 ```csharp
-PowerPool powerPool = new PowerPool(new PowerPoolOption() { ClearResultStorageWhenPoolStart = true });
+PowerPool powerPool = new PowerPool(new PowerPoolOption() { ClearResultStorageWhenPoolStarts = true });
 ```
 - `Fetch` 関数のオプション引数を `true` に設定します（`Fetch(workID, true)` など）。これにより、`Fetch` を呼び出したときにタスク ID に対応する実行結果がクリアされます。  
 ```csharp

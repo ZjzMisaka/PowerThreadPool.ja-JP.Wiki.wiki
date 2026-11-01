@@ -1,4 +1,4 @@
-`WorkOption.Dependents` が設定されている場合、すべての依存タスクが完了するまで、そのタスクは開始されません。
+`WorkOption.Dependencies` が設定されている場合、すべての依存タスクが完了するまで、そのタスクは開始されません。
 
 ```csharp
 WorkID id0 = powerPool.QueueWorkItem(() =>
@@ -16,7 +16,7 @@ powerPool.QueueWorkItem(() =>
 },
 new WorkOption()
 {
-    Dependents = new ConcurrentSet<WorkID>() { id0, id1 }
+    Dependencies = new ConcurrentSet<WorkID>() { id0, id1 }
 });
 ```
 

@@ -1,5 +1,5 @@
 ## プロパティ
-**ImmediateRetry（即時リトライ）または Requeue（再キューイング）。**
+**Immediate（即時リトライ）または Requeue（再キューイング）。**
 ```csharp
 RetryBehavior RetryBehavior;
 ```
@@ -15,7 +15,7 @@ int MaxRetryCount;
 
 ## 列挙型
 ```csharp
-enum RetryBehavior { ImmediateRetry, Requeue };
+enum RetryBehavior { Immediate, Requeue };
 ```
 ```csharp
 enum RetryPolicy { Limited, Unlimited };

@@ -45,7 +45,7 @@ bool IsBackground;
 **このタスクが依存するタスクのセット。すべての依存タスクが実行完了するまで、このタスクは開始されません。**
 
 ```csharp
-ConcurrentSet<WorkID> Dependents;
+ConcurrentSet<WorkID> Dependencies;
 ```
 
 **[長時間実行タスク](Thread-Pool-Sizing#thread-starvation)かどうか。**

@@ -84,6 +84,6 @@ bool EnableWorkTracking;
 ## 列挙型 (Enum)
 
 ```csharp
-enum QueueType { FIFO, LIFO, Deque };
-enum WorkIDType { LongIncrement, Guid };
+enum QueueType { Queue, Stack, Deque };
+enum WorkIDType { Long, Guid };
 ```

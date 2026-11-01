@@ -11,13 +11,13 @@ bool EnablePoolIdleCheck;
 [読み取り専用]  
 **スレッドプールが実行中かどうか**
 ```csharp
-bool PoolRunning;
+bool IsRunning;
 ```
 [読み取り専用]  
 **スレッドプールが停止中かどうか (ユーザーが `Stop(...)` を呼び出した場合)**  
-**スレッドプールがアイドル状態になると、`PoolStopping` は `false` に変わります。**
+**スレッドプールがアイドル状態になると、`IsStopping` は `false` に変わります。**
 ```csharp
-bool PoolStopping;
+bool IsStopping;
 ```
 [読み取り専用]  
 **アイドル状態のワーカー数**
@@ -32,7 +32,7 @@ int WaitingWorkCount;
 [読み取り専用]  
 **待機中のタスク ID リスト**
 ```csharp
-IEnumerable<WorkID> WaitingWorkList;
+IEnumerable<WorkID> WaitingWorkIds;
 ```
 [読み取り専用]  
 **失敗したタスク数**  
@@ -71,7 +71,7 @@ long TotalQueueTime;
 **総実行時間 (ミリ秒)**  
 スレッドプールを再起動すると、この値はリセットされます。
 ```csharp
-long TotalExecuteTime;
+long TotalExecutionTime;
 ```
 [読み取り専用]  
 **平均キュー待機時間 (ミリ秒)**  
@@ -83,7 +83,7 @@ long AverageQueueTime;
 **平均実行時間 (ミリ秒)**  
 スレッドプールを再起動すると、この値はリセットされます。
 ```csharp
-long AverageExecuteTime;
+long AverageExecutionTime;
 ```
 [読み取り専用]  
 **キューに入ってから完了するまでの平均総時間 (ミリ秒)**  
@@ -331,7 +331,7 @@ WorkID QueueWorkItem<T1, T2, T3, T4, T5, TResult>(Func<T1, T2, T3, T4, T5, Cance
 ```csharp
 void PauseIfRequested();
 void StopIfRequested(Func<bool> beforeStop = null);
-bool CheckIfRequestedStop();
+bool IsStopRequested();
 void Wait(bool helpWhileWaiting = false);
 void Wait(CancellationToken cancellationToken, bool helpWhileWaiting = false);
 bool Wait(WorkID id, bool helpWhileWaiting = false);

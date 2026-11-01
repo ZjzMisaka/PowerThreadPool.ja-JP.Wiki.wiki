@@ -6,16 +6,16 @@
 
 | ポリシー                | 説明                                                                                 |
 |-----------------------|-------------------------------------------------------------------------------------|
-| **AbortPolicy**           | プールは新しい作業を拒否し、`WorkRejectedException`をスローします。                             |
-| **CallerRunsPolicy**      | 呼び出し元のスレッドが同期的に作業を実行します。                                     |
-| **DiscardPolicy**         | 新しい作業は単純に破棄され、失われます。                                         |
-| **DiscardQueuedPolicy**   | すでに登録されているタスクを破棄し、新しいタスクのためにスペースを空けます。             |
+| **Abort**           | プールは新しい作業を拒否し、`WorkRejectedException`をスローします。                             |
+| **CallerRuns**      | 呼び出し元のスレッドが同期的に作業を実行します。                                     |
+| **Discard**         | 新しい作業は単純に破棄され、失われます。                                         |
+| **DiscardQueued**   | すでに登録されているタスクを破棄し、新しいタスクのためにスペースを空けます。             |
 
 ---
 
 ## サポートされている拒否ポリシー
 
-### 1. AbortPolicy
+### 1. Abort
 
 - **動作:**  
   プールが満杯の場合、新しい作業のサブミッションは`WorkRejectedException`をスローして拒否されます。
@@ -24,7 +24,7 @@
 - **効果:**  
   サブミッションコードは即座に例外を受け取ります。
 
-### 2. CallerRunsPolicy
+### 2. CallerRuns
 
 - **動作:**  
   新しい作業をキューに入れる代わりに、サブミッションメソッドを呼び出したスレッド自身が**同期的に**作業を実行します。
@@ -33,7 +33,7 @@
 - **効果:**  
   サブミッションスレッドは作業が完了するまでブロックされます。
 
-### 3. DiscardPolicy
+### 3. Discard
 
 - **動作:**  
   新しい作業は**黙って破棄**され、実行もキューイングもされません。
@@ -42,7 +42,7 @@
 - **効果:**  
   タスクは失われ、呼び出し元には**通知されません**。
 
-### 4. DiscardQueuedPolicy
+### 4. DiscardQueued
 
 - **動作:**  
   すでに登録されている作業が削除（破棄）され、新しい作業がその場所に挿入されます。
@@ -60,7 +60,7 @@
 
 - `ThreadQueueLimit`（int型）：  
   拒否ポリシーが発動される前にスレッドごとにキューイングできる最大タスク数。
-- `RejectType`（`AbortPolicy`, `CallerRunsPolicy`, `DiscardPolicy`, `DiscardQueuedPolicy`）：  
+- `RejectType`（`Abort`, `CallerRuns`, `Discard`, `DiscardQueued`）：  
   適用する拒否ポリシーを指定します。
 
 **例：**  
@@ -70,7 +70,7 @@ var options = new PowerPoolOption
     RejectOption = new RejectOption
     {
         ThreadQueueLimit = 100,
-        RejectType = RejectType.AbortPolicy
+        RejectType = RejectType.Abort
     }
 };
 var pool = new PowerPool(options);
@@ -82,19 +82,19 @@ var pool = new PowerPool(options);
 
 | ポリシー名             | 例外発生 | サイレント | 呼び出し元で実行 | 登録済の破棄 | サブミッションブロック |
 |------------------------|:-------:|:----------:|:----------------:|:----------:|:---------------------:|
-| AbortPolicy            | 〇     | ×         | ×               | ×         | ×                    |
-| CallerRunsPolicy       | ×      | ×         | 〇              | ×         | 〇                   |
-| DiscardPolicy          | ×      | 〇        | ×               | ×         | ×                    |
-| DiscardQueuedPolicy    | ×      | ×         | ×               | 〇        | ×                    |
+| Abort            | 〇     | ×         | ×               | ×         | ×                    |
+| CallerRuns       | ×      | ×         | 〇              | ×         | 〇                   |
+| Discard          | ×      | 〇        | ×               | ×         | ×                    |
+| DiscardQueued    | ×      | ×         | ×               | 〇        | ×                    |
 
 ---
 
 ## ベストプラクティス
 
-- タスクのサイレント損失を絶対に避ける必要があるクリティカルなワークロードには**AbortPolicy**を使用します。
-- 無制限のキューイングを避け、バックプレッシャーを与えたい場合は**CallerRunsPolicy**を使用します。
-- 重要ではない、または冗長なタスクのみ**DiscardPolicy**を使用します。
-- 現在のタスクを保持したい場合は**DiscardQueuedPolicy**を使用します。
+- タスクのサイレント損失を絶対に避ける必要があるクリティカルなワークロードには**Abort**を使用します。
+- 無制限のキューイングを避け、バックプレッシャーを与えたい場合は**CallerRuns**を使用します。
+- 重要ではない、または冗長なタスクのみ**Discard**を使用します。
+- 現在のタスクを保持したい場合は**DiscardQueued**を使用します。
 
 ---
 
