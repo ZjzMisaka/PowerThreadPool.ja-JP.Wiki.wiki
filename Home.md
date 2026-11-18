@@ -33,7 +33,11 @@ PTPは、バッチ処理/データ処理パイプラインツール、ゲーム�
 
 ## インストール
 プロジェクトでPowerThreadPoolを使用したい場合は、[Nugetから直接インストール](https://www.nuget.org/packages/PowerThreadPool/)できます。  
-サポート: Net40+ | Net5.0+ | netstandard2.0+  
+サポート: .NET Framework 4.0+ | .NET 5.0+ | .NET Standard 2.0+  
+
+```bash
+dotnet add package PowerThreadPool
+```
 
 ## 使い方
 ### すぐ使える: 簡単なタスクを実行  
