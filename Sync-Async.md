@@ -87,8 +87,8 @@ InvocationCount=1  UnrollFactor=1
 | TestPowerThreadPool                       | 344.5 ms |  6.66 ms |   8.18 ms |  1.00 |    0.03 |   1.53 MB |        1.00 |
 
 **例 2. 制御プリミティブ:**  
-`PauseIfRequested` や `StopIfRequested` のような、現在の `Worker` コンテキストを必要とする制御 API は、通常 PTP の Worker 上から呼び出されることが前提になっています。  
-たとえば `PauseIfRequested` は、現在の `Worker` を取得できない場合、`InvalidOperationException` をスローします。  
+`PauseIfRequestedAsync` や `StopIfRequested` のような、現在の `Worker` コンテキストを必要とする制御 API は、通常 PTP の Worker 上から呼び出されることが前提になっています。  
+たとえば `PauseIfRequestedAsync` は、現在の `Worker` を取得できない場合、`InvalidOperationException` をスローします。  
 ```csharp
 // Directly get current thread worker since it is guaranteed to exist
 // If not, just let Work execute failed
@@ -98,7 +98,7 @@ if (!GetCurrentThreadWorker(out worker))
 }
 ```
 継続を PTP 側で管理することにより、ユーザーは自分の非同期タスクの「どこで」これらのプリミティブを呼び出してもよくなり、  
-「たしかに `QueueWorkItem` に渡した関数の中で `PauseIfRequested` を呼んだはずなのに、なぜ `InvalidOperationException` が投げられるのか」  
+「たしかに `QueueWorkItem` に渡した関数の中で `PauseIfRequestedAsync` を呼んだはずなのに、なぜ `InvalidOperationException` が投げられるのか」  
 といった混乱に悩まされる必要がなくなります。  
 
 例 3. 実行時間の統計:  
